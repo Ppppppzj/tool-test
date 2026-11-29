@@ -1,0 +1,2300 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafeFrame — 短视频安全区防遮挡预览器 | Douyin / TikTok / Reels / 小红书</title>
+  <meta name="description" content="100% 浏览器本地运行的短视频安全区预览工具。一键检查抖音、TikTok、Reels/Shorts 和小红书封面及字幕是否被平台按钮、文案和进度条遮挡，支持高清检测图导出。" />
+
+  <!-- Inter & Noto Sans Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Hiragino Kaku Gothic ProN', 'sans-serif'],
+          },
+          colors: {
+            studio: {
+              bg: '#0b0d12',
+              panel: '#141821',
+              elevated: '#1a202c',
+              border: '#232938',
+              accent: '#6366f1',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Structured Data (SEO: WebApplication & FAQPage) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "SafeFrame Short-Form Video Safe Zone Previewer",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web Browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "description": "100% client-side safe zone previewer for Douyin, TikTok, Instagram Reels, YouTube Shorts, and Xiaohongshu."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "什么是短视频安全区？为什么画面容易被遮挡？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "短视频平台会在画面顶部、右侧和底部叠加导航栏、点赞评论按钮、作者文案和进度条。将字幕和核心主体放在安全区内，可避免在不同机型上被界面控件遮挡。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "我上传的图片或视频封面会上传到服务器吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "不会。SafeFrame 100% 在您的浏览器本地使用 HTML5 Canvas 处理图片，文件绝不会离开您的设备。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+
+<body class="bg-[#0b0d12] text-slate-100 font-sans antialiased selection:bg-indigo-500/30 selection:text-indigo-200 min-h-screen flex flex-col overflow-x-hidden">
+
+  <!-- ==================== HEADER ==================== -->
+  <header class="sticky top-0 z-40 border-b border-[#232938] bg-[#0b0d12]/85 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Logo & Tagline -->
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/20 shrink-0">
+          <!-- SafeFrame Viewfinder SVG Icon -->
+          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 8V6a2 2 0 0 1 2-2h2" />
+            <path d="M4 16v2a2 2 0 0 0 2 2h2" />
+            <path d="M16 4h2a2 2 0 0 1 2 2v2" />
+            <path d="M16 20h2a2 2 0 0 0 2-2v-2" />
+            <rect x="8" y="8" width="8" height="8" rx="1.5" stroke-dasharray="2 2" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-base sm:text-lg font-bold tracking-tight text-white">SafeFrame</span>
+            <span class="hidden sm:inline-block text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded-md bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">v2.1</span>
+          </div>
+          <p id="headerTagline" class="text-xs text-slate-400 leading-tight">短视频安全区防遮挡预览器</p>
+        </div>
+      </div>
+
+      <!-- Right Side: Privacy Badge + Language Switcher -->
+      <div class="flex items-center gap-2.5 sm:gap-3 flex-wrap">
+        <!-- Local Privacy Trust Badge -->
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs font-medium">
+          <span class="relative flex h-2 w-2 shrink-0">
+            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+          </span>
+          <span id="privacyBadgeText">100% 本地运行 · 图片不上传服务器</span>
+        </div>
+
+        <!-- Instant Language Switcher -->
+        <div class="inline-flex items-center p-1 rounded-xl bg-[#141821] border border-[#232938]" role="group" aria-label="Language switcher">
+          <button type="button" data-lang="zh" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer">中文</button>
+          <button type="button" data-lang="en" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer">EN</button>
+          <button type="button" data-lang="ja" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer">日本語</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN WORKSPACE (ABOVE THE FOLD) ==================== -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+
+      <!-- LEFT COLUMN: CONTROL PANEL -->
+      <section class="lg:col-span-5 space-y-5">
+
+        <!-- Card 1: Upload & Offline Samples -->
+        <div class="rounded-2xl bg-[#141821] border border-[#232938] p-4 sm:p-5 shadow-xl shadow-black/20">
+          <div class="flex items-center justify-between mb-3">
+            <h2 id="uploadSectionTitle" class="text-sm font-semibold text-white flex items-center gap-2">
+              <svg class="w-4 h-4 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>导入画面 / 封面图</span>
+            </h2>
+            <span id="currentSourceLabel" class="text-[11px] font-medium text-indigo-300 bg-indigo-500/10 border border-indigo-500/20 px-2 py-0.5 rounded-full truncate max-w-[180px]">示例 1：竖屏剧情</span>
+          </div>
+
+          <!-- Drag & Drop Upload Zone -->
+          <div id="dropZone" tabindex="0" role="button" class="group relative rounded-xl border-2 border-dashed border-[#2c3447] hover:border-indigo-500/70 bg-[#0e1118] hover:bg-indigo-500/[0.04] transition-all p-5 text-center cursor-pointer focus:outline-none focus:ring-2 focus:ring-indigo-500/50">
+            <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp" class="hidden" />
+            <div class="mx-auto w-10 h-10 rounded-xl bg-[#191f2d] border border-[#2a3245] group-hover:border-indigo-500/40 flex items-center justify-center mb-2.5 transition-colors">
+              <svg class="w-5 h-5 text-slate-300 group-hover:text-indigo-400 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+            </div>
+            <p id="dropZoneTitle" class="text-sm font-medium text-slate-200">拖拽图片到此处，或点击上传</p>
+            <p id="dropZoneSub" class="text-xs text-slate-400 mt-1">支持 JPG / PNG / WebP · 粘贴 (Ctrl+V) 亦可直接导入</p>
+          </div>
+
+          <!-- Offline Instant Sample Buttons -->
+          <div class="mt-3.5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button id="btnSample1" type="button" class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[#1a202e] hover:bg-[#22293b] border border-[#2a3347] hover:border-indigo-500/50 text-xs font-medium text-slate-200 transition-all cursor-pointer active:scale-[0.98]">
+              <span class="w-2 h-2 rounded-full bg-indigo-400 shrink-0"></span>
+              <span id="sample1BtnText" class="truncate">加载示例 1：竖屏剧情字幕画面</span>
+            </button>
+            <button id="btnSample2" type="button" class="flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[#1a202e] hover:bg-[#22293b] border border-[#2a3347] hover:border-indigo-500/50 text-xs font-medium text-slate-200 transition-all cursor-pointer active:scale-[0.98]">
+              <span class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
+              <span id="sample2BtnText" class="truncate">加载示例 2：宽银幕黑边电影帧</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2: Platform Presets & Fit Mode -->
+        <div class="rounded-2xl bg-[#141821] border border-[#232938] p-4 sm:p-5 shadow-xl shadow-black/20 space-y-4">
+          <div>
+            <h2 id="platformSectionTitle" class="text-sm font-semibold text-white mb-3 flex items-center gap-2">
+              <svg class="w-4 h-4 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              <span>选择目标平台预设</span>
+            </h2>
+            <div class="grid grid-cols-2 gap-2.5" id="platformGrid">
+              <!-- Douyin -->
+              <button type="button" data-platform="douyin" class="platform-card text-left p-3 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs sm:text-sm font-semibold text-white platform-name-douyin">抖音</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">9:16 · 1080×1920</div>
+                </div>
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-white/5 text-slate-300 border border-white/10">9:16</span>
+              </button>
+              <!-- TikTok -->
+              <button type="button" data-platform="tiktok" class="platform-card text-left p-3 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs sm:text-sm font-semibold text-white platform-name-tiktok">TikTok</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">9:16 · 1080×1920</div>
+                </div>
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-white/5 text-slate-300 border border-white/10">9:16</span>
+              </button>
+              <!-- Reels / Shorts -->
+              <button type="button" data-platform="reels" class="platform-card text-left p-3 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs sm:text-sm font-semibold text-white platform-name-reels">Reels / Shorts</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">9:16 · 1080×1920</div>
+                </div>
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-white/5 text-slate-300 border border-white/10">9:16</span>
+              </button>
+              <!-- Xiaohongshu -->
+              <button type="button" data-platform="xhs" class="platform-card text-left p-3 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs sm:text-sm font-semibold text-white platform-name-xhs">小红书</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">3:4 · 1080×1440</div>
+                </div>
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-rose-500/15 text-rose-300 border border-rose-500/25">3:4</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Image Fit Mode Toggle -->
+          <div class="pt-3 border-t border-[#232938]">
+            <div class="flex items-center justify-between gap-3 mb-2">
+              <span id="fitModeLabel" class="text-xs font-medium text-slate-300">画面填充方式</span>
+              <span id="imgDimBadge" class="text-[11px] font-mono text-slate-400">1080 × 1920</span>
+            </div>
+            <div class="grid grid-cols-2 p-1 rounded-xl bg-[#0e1118] border border-[#232938] gap-1">
+              <button type="button" data-fit="cover" class="fit-btn py-2 px-3 rounded-lg text-xs font-semibold transition-all cursor-pointer">铺满画面 (Cover)</button>
+              <button type="button" data-fit="contain" class="fit-btn py-2 px-3 rounded-lg text-xs font-semibold transition-all cursor-pointer">完整显示 (Contain)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Overlay Toggles & Opacity -->
+        <div class="rounded-2xl bg-[#141821] border border-[#232938] p-4 sm:p-5 shadow-xl shadow-black/20 space-y-4">
+          <h2 id="overlaySectionTitle" class="text-sm font-semibold text-white flex items-center gap-2">
+            <svg class="w-4 h-4 text-indigo-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <span>检测图层与参考线</span>
+          </h2>
+
+          <div class="space-y-2.5">
+            <!-- Toggle 1: Danger Zone Masks -->
+            <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#0e1118] border border-[#232938] hover:border-[#2f384d] cursor-pointer transition-colors">
+              <div class="flex items-center gap-3">
+                <span class="w-3 h-3 rounded-sm bg-red-500/80 ring-2 ring-red-500/30 shrink-0"></span>
+                <div>
+                  <div id="toggleDangerTitle" class="text-xs sm:text-sm font-medium text-slate-100">显示遮挡警戒区</div>
+                  <div id="toggleDangerSub" class="text-[11px] text-slate-400">标出顶部导航、右侧按钮栏与底部文案高危区</div>
+                </div>
+              </div>
+              <input id="chkDanger" type="checkbox" checked class="sr-only peer" />
+              <div class="relative w-10 h-6 bg-[#232938] peer-focus:outline-none rounded-full peer peer-checked:bg-indigo-500 transition-colors shrink-0 after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-white after:rounded-full after:h-[18px] after:w-[18px] after:transition-all peer-checked:after:translate-x-4"></div>
+            </label>
+
+            <!-- Toggle 2: Realistic Platform UI -->
+            <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#0e1118] border border-[#232938] hover:border-[#2f384d] cursor-pointer transition-colors">
+              <div class="flex items-center gap-3">
+                <span class="w-3 h-3 rounded-sm bg-indigo-400/80 ring-2 ring-indigo-400/30 shrink-0"></span>
+                <div>
+                  <div id="toggleUiTitle" class="text-xs sm:text-sm font-medium text-slate-100">显示真实界面控件</div>
+                  <div id="toggleUiSub" class="text-[11px] text-slate-400">叠加头像、点赞/评论图标、昵称文案与进度条</div>
+                </div>
+              </div>
+              <input id="chkUI" type="checkbox" checked class="sr-only peer" />
+              <div class="relative w-10 h-6 bg-[#232938] peer-focus:outline-none rounded-full peer peer-checked:bg-indigo-500 transition-colors shrink-0 after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-white after:rounded-full after:h-[18px] after:w-[18px] after:transition-all peer-checked:after:translate-x-4"></div>
+            </label>
+
+            <!-- Toggle 3: Helper Guides -->
+            <label class="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#0e1118] border border-[#232938] hover:border-[#2f384d] cursor-pointer transition-colors">
+              <div class="flex items-center gap-3">
+                <span class="w-3 h-3 rounded-sm bg-amber-400/80 ring-2 ring-amber-400/30 shrink-0"></span>
+                <div>
+                  <div id="toggleGuidesTitle" class="text-xs sm:text-sm font-medium text-slate-100">显示辅助参考线</div>
+                  <div id="toggleGuidesSub" class="text-[11px] text-slate-400">中心十字线、三分构图网与字幕安全底线</div>
+                </div>
+              </div>
+              <input id="chkGuides" type="checkbox" checked class="sr-only peer" />
+              <div class="relative w-10 h-6 bg-[#232938] peer-focus:outline-none rounded-full peer peer-checked:bg-indigo-500 transition-colors shrink-0 after:content-[''] after:absolute after:top-[3px] after:left-[3px] after:bg-white after:rounded-full after:h-[18px] after:w-[18px] after:transition-all peer-checked:after:translate-x-4"></div>
+            </label>
+          </div>
+
+          <!-- Opacity Slider -->
+          <div class="pt-2">
+            <div class="flex items-center justify-between text-xs mb-2">
+              <label for="opacitySlider" id="opacityLabel" class="font-medium text-slate-300">遮罩透明度</label>
+              <span id="opacityVal" class="font-mono font-semibold text-indigo-300 bg-indigo-500/10 px-2 py-0.5 rounded-md">55%</span>
+            </div>
+            <input id="opacitySlider" type="range" min="15" max="95" value="55" class="w-full h-2 bg-[#232938] rounded-lg cursor-pointer accent-indigo-500" />
+          </div>
+
+          <!-- Primary Export Button -->
+          <button id="btnExport" type="button" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-semibold text-sm shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-[0.99]">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span id="exportBtnText">导出检测图 (PNG)</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: LIVE INTERACTIVE PHONE-FRAME PREVIEW -->
+      <section class="lg:col-span-7 flex flex-col items-center">
+        <div class="w-full rounded-2xl bg-[#141821] border border-[#232938] p-4 sm:p-6 lg:p-8 shadow-2xl shadow-black/30 flex flex-col items-center">
+
+          <!-- Preview Top Legend Bar -->
+          <div class="w-full flex flex-wrap items-center justify-between gap-2 mb-5 pb-3 border-b border-[#232938]">
+            <div class="flex items-center gap-2">
+              <span class="inline-block w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+              <span id="previewHeaderTitle" class="text-xs sm:text-sm font-semibold text-white">实时真机安全区预览</span>
+            </div>
+            <div class="flex items-center gap-3 text-[11px] text-slate-400">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-sm bg-red-500/70 border border-red-400/80"></span>
+                <span id="legendDanger">高危遮挡区</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-sm border border-dashed border-emerald-400"></span>
+                <span id="legendSafe">核心安全区</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="w-3 h-0.5 bg-amber-400"></span>
+                <span id="legendSubtitle">字幕基线</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Realistic Smartphone Bezel Frame -->
+          <div id="phoneBezel" class="relative p-2.5 sm:p-3 rounded-[2.6rem] bg-gradient-to-b from-[#2a3142] via-[#1b202d] to-[#121620] shadow-[0_24px_60px_-15px_rgba(0,0,0,0.85)] border border-white/10 transition-all duration-300 w-full max-w-[330px] sm:max-w-[355px]">
+            <!-- Side Hardware Buttons (Visual Polish) -->
+            <div class="hidden sm:block absolute -left-[3px] top-24 w-[3px] h-10 rounded-l bg-[#323a4f]"></div>
+            <div class="hidden sm:block absolute -left-[3px] top-36 w-[3px] h-10 rounded-l bg-[#323a4f]"></div>
+            <div class="hidden sm:block absolute -right-[3px] top-28 w-[3px] h-14 rounded-r bg-[#323a4f]"></div>
+
+            <!-- Inner Screen Container -->
+            <div id="screenContainer" class="relative w-full overflow-hidden rounded-[2rem] bg-black ring-1 ring-white/10 aspect-[9/16] transition-all duration-300">
+              <!-- Dynamic Island Pill -->
+              <div id="dynamicIsland" class="pointer-events-none absolute top-2.5 left-1/2 -translate-x-1/2 z-20 w-24 h-5 rounded-full bg-black border border-white/10 flex items-center justify-end px-2 shadow-inner">
+                <span class="w-2 h-2 rounded-full bg-[#151c2c] ring-1 ring-indigo-400/20"></span>
+              </div>
+
+              <!-- Live Composite Preview Canvas -->
+              <canvas id="previewCanvas" class="w-full h-full block"></canvas>
+
+              <!-- Home Indicator Bar -->
+              <div class="pointer-events-none absolute bottom-1.5 left-1/2 -translate-x-1/2 z-20 w-28 h-1 rounded-full bg-white/45"></div>
+            </div>
+          </div>
+
+          <!-- Live Spec Readout Bar Underneath Phone Frame -->
+          <div class="w-full mt-6 rounded-xl bg-[#0e1118] border border-[#232938] p-3.5 sm:p-4">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center sm:text-left">
+              <div class="p-2 rounded-lg bg-[#141821] border border-[#1f2534]">
+                <div id="specResLabel" class="text-[11px] text-slate-400">画布分辨率</div>
+                <div id="specResVal" class="text-xs sm:text-sm font-mono font-bold text-white mt-0.5">1080 × 1920 px</div>
+              </div>
+              <div class="p-2 rounded-lg bg-[#141821] border border-[#1f2534]">
+                <div id="specSafeBoxLabel" class="text-[11px] text-slate-400">核心安全区尺寸</div>
+                <div id="specSafeBoxVal" class="text-xs sm:text-sm font-mono font-bold text-emerald-400 mt-0.5">907 × 1267 px</div>
+              </div>
+              <div class="p-2 rounded-lg bg-[#141821] border border-[#1f2534]">
+                <div id="specVerticalLabel" class="text-[11px] text-slate-400">顶部 / 底部避让</div>
+                <div id="specVerticalVal" class="text-xs sm:text-sm font-mono font-bold text-rose-400 mt-0.5">230 / 422 px</div>
+              </div>
+              <div class="p-2 rounded-lg bg-[#141821] border border-[#1f2534]">
+                <div id="specRightLabel" class="text-[11px] text-slate-400">右侧按钮栏避让</div>
+                <div id="specRightVal" class="text-xs sm:text-sm font-mono font-bold text-amber-400 mt-0.5">173 px (16%)</div>
+              </div>
+            </div>
+            <div id="specCoordLine" class="mt-3 pt-2.5 border-t border-[#1e2433] flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-400">
+              <span id="specCoordText">安全坐标范围：X [0 → 907px] · Y [230 → 1498px]</span>
+              <span id="specSubtitleTip" class="text-amber-300/90">建议字幕底线 ≤ 1440px</span>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== BELOW-THE-FOLD: SEO REFERENCE & FAQ SECTION ==================== -->
+    <section class="mt-14 sm:mt-16 pt-10 border-t border-[#232938] space-y-10">
+
+      <!-- Section 1: Platform Safe Zone Pixel Reference Table -->
+      <div class="rounded-2xl bg-[#141821] border border-[#232938] p-5 sm:p-6 shadow-xl shadow-black/20">
+        <div class="mb-5">
+          <h2 id="tableSectionTitle" class="text-lg sm:text-xl font-bold text-white">主流短视频平台安全区像素对照表 (2026 标准参考)</h2>
+          <p id="tableSectionSub" class="text-xs sm:text-sm text-slate-400 mt-1">剪辑软件（剪映、CapCut、Premiere Pro、Final Cut Pro）中可直接参考以下像素留白设置参考线，避免字幕与关键卖点被遮挡。</p>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-[#232938]">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-[#0e1118] text-slate-300 border-b border-[#232938]">
+                <th id="thPlatform" class="py-3 px-4 font-semibold">平台</th>
+                <th id="thRatio" class="py-3 px-4 font-semibold">画幅比例</th>
+                <th id="thResolution" class="py-3 px-4 font-semibold">标准分辨率</th>
+                <th id="thTop" class="py-3 px-4 font-semibold">顶部避让</th>
+                <th id="thBottom" class="py-3 px-4 font-semibold">底部避让</th>
+                <th id="thRight" class="py-3 px-4 font-semibold">右侧避让</th>
+                <th id="thSafeArea" class="py-3 px-4 font-semibold">推荐核心安全区</th>
+              </tr>
+            </thead>
+            <tbody id="specTableBody" class="divide-y divide-[#1f2535] text-slate-300">
+              <!-- Populated dynamically per language -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Section 2: Interactive FAQ Accordion -->
+      <div class="rounded-2xl bg-[#141821] border border-[#232938] p-5 sm:p-6 shadow-xl shadow-black/20">
+        <div class="mb-5">
+          <h2 id="faqSectionTitle" class="text-lg sm:text-xl font-bold text-white">常见问题解答 (FAQ)</h2>
+          <p id="faqSectionSub" class="text-xs sm:text-sm text-slate-400 mt-1">关于短视频画面防遮挡、跨平台发布适配与本地隐私保护的实用说明。</p>
+        </div>
+
+        <div id="faqContainer" class="space-y-3">
+          <!-- Populated dynamically per language -->
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="mt-12 border-t border-[#232938] bg-[#0d1017]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3 text-xs text-slate-400">
+        <span class="font-semibold text-slate-200">SafeFrame</span>
+        <span>·</span>
+        <span id="footerCopyright">© 2026 SafeFrame Micro-Tool Studio. 纯前端零服务器架构演示。</span>
+      </div>
+
+      <!-- Subtle Realistic Pro Monetization Pill -->
+      <button id="btnProModal" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 text-xs font-medium transition-all cursor-pointer">
+        <svg class="w-3.5 h-3.5 text-amber-400" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+        <span id="proPillText">Pro 批量模式（即将上线 · $2.99 买断解锁）</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ==================== NON-BLOCKING TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-[#1b2232] border border-indigo-500/40 text-white text-xs sm:text-sm font-medium shadow-2xl shadow-black/60">
+      <svg id="toastIcon" class="w-4 h-4 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      <span id="toastText">已导出高清检测图</span>
+    </div>
+  </div>
+
+  <!-- ==================== PRO MODE INFO MODAL (DEMO MONETIZATION) ==================== -->
+  <div id="proModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="w-full max-w-md rounded-2xl bg-[#141821] border border-[#2a3347] p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+          </div>
+          <div>
+            <h3 id="modalTitle" class="text-base font-bold text-white">SafeFrame Pro — 批量质检模式</h3>
+            <p id="modalPrice" class="text-xs text-indigo-300 font-medium">一次性买断 $2.99 · 免登录即开即用</p>
+          </div>
+        </div>
+        <button id="btnCloseModal" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 cursor-pointer" aria-label="Close">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <ul id="modalFeatures" class="space-y-2.5 text-xs sm:text-sm text-slate-300 mb-5">
+        <!-- Populated per language -->
+      </ul>
+
+      <div class="rounded-xl bg-[#0e1118] border border-[#232938] p-3 mb-5 text-xs text-slate-400 leading-relaxed" id="modalNote">
+        此弹窗用于演示纯前端微工具的轻量化变现结构：单张检测永久免费吃 SEO 流量，批量导出通过 Lemon Squeezy / Paddle 一次买断实现全自动收款。
+      </div>
+
+      <button id="btnCloseModalPrimary" type="button" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition-colors cursor-pointer">知道了</button>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION LOGIC (100% CLIENT-SIDE) ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ------------------------------------------------------------------
+         1. PLATFORM SPECIFICATIONS (ACCURATE SAFE ZONE RATIOS & DIMENSIONS)
+         ------------------------------------------------------------------ */
+      const PLATFORMS = {
+        douyin: {
+          id: 'douyin',
+          width: 1080,
+          height: 1920,
+          aspectLabel: '9:16',
+          aspectClass: 'aspect-[9/16]',
+          maxWidthClass: 'max-w-[330px] sm:max-w-[355px]',
+          topPct: 0.12,
+          bottomPct: 0.22,
+          rightPct: 0.16,
+          rightHeightPct: 0.55, // Occupies bottom 55% of screen
+          subtitleLinePct: 0.75, // Recommended subtitle safe baseline
+          hasDynamicIsland: true,
+        },
+        tiktok: {
+          id: 'tiktok',
+          width: 1080,
+          height: 1920,
+          aspectLabel: '9:16',
+          aspectClass: 'aspect-[9/16]',
+          maxWidthClass: 'max-w-[330px] sm:max-w-[355px]',
+          topPct: 0.13,
+          bottomPct: 0.24,
+          rightPct: 0.17,
+          rightHeightPct: 0.58, // Occupies bottom 58% of screen
+          subtitleLinePct: 0.73,
+          hasDynamicIsland: true,
+        },
+        reels: {
+          id: 'reels',
+          width: 1080,
+          height: 1920,
+          aspectLabel: '9:16',
+          aspectClass: 'aspect-[9/16]',
+          maxWidthClass: 'max-w-[330px] sm:max-w-[355px]',
+          topPct: 0.14,
+          bottomPct: 0.23,
+          rightPct: 0.15,
+          rightHeightPct: 0.50, // Occupies bottom 50% of screen
+          subtitleLinePct: 0.74,
+          hasDynamicIsland: true,
+        },
+        xhs: {
+          id: 'xhs',
+          width: 1080,
+          height: 1440,
+          aspectLabel: '3:4',
+          aspectClass: 'aspect-[3/4]',
+          maxWidthClass: 'max-w-[355px] sm:max-w-[395px]',
+          topPct: 0.10,
+          bottomPct: 0.16,
+          rightPct: 0.12,
+          rightHeightPct: 0.34, // Subtle lower-right indicators
+          subtitleLinePct: 0.80,
+          hasDynamicIsland: false,
+        },
+      };
+
+      /* ------------------------------------------------------------------
+         2. COMPLETE I18N DICTIONARY (中文 / EN / 日本語)
+         ------------------------------------------------------------------ */
+      const I18N = {
+        zh: {
+          htmlLang: 'zh-CN',
+          pageTitle: 'SafeFrame — 短视频安全区防遮挡预览器 | Douyin / TikTok / Reels / 小红书',
+          headerTagline: '短视频安全区防遮挡预览器',
+          privacyBadge: '100% 本地运行 · 图片不上传服务器',
+          uploadSectionTitle: '导入画面 / 封面图',
+          dropZoneTitle: '拖拽图片到此处，或点击上传',
+          dropZoneSub: '支持 JPG / PNG / WebP · 粘贴 (Ctrl+V) 亦可直接导入',
+          sample1Btn: '加载示例 1：竖屏剧情字幕画面',
+          sample2Btn: '加载示例 2：宽银幕黑边电影帧',
+          sample1Tag: '示例 1：竖屏剧情',
+          sample2Tag: '示例 2：宽银幕电影',
+          platformSectionTitle: '选择目标平台预设',
+          platforms: {
+            douyin: '抖音',
+            tiktok: 'TikTok',
+            reels: 'Reels / Shorts',
+            xhs: '小红书',
+          },
+          fitModeLabel: '画面填充方式',
+          fitCover: '铺满画面 (Cover)',
+          fitContain: '完整显示 (Contain)',
+          overlaySectionTitle: '检测图层与参考线',
+          toggleDangerTitle: '显示遮挡警戒区',
+          toggleDangerSub: '标出顶部导航、右侧按钮栏与底部文案高危区',
+          toggleUiTitle: '显示真实界面控件',
+          toggleUiSub: '叠加头像、点赞/评论图标、昵称文案与进度条',
+          toggleGuidesTitle: '显示辅助参考线',
+          toggleGuidesSub: '中心十字线、三分构图网与字幕安全底线',
+          opacityLabel: '遮罩透明度',
+          exportBtn: '导出检测图 (PNG)',
+          previewHeaderTitle: '实时真机安全区预览',
+          legendDanger: '高危遮挡区',
+          legendSafe: '核心安全区',
+          legendSubtitle: '字幕基线',
+          specResLabel: '画布分辨率',
+          specSafeBoxLabel: '核心安全区尺寸',
+          specVerticalLabel: '顶部 / 底部避让',
+          specRightLabel: '右侧按钮栏避让',
+          specCoordFmt: (w, top, bottomY) => `安全坐标范围：X [0 → ${w}px] · Y [${top} → ${bottomY}px]`,
+          specSubtitleFmt: (y) => `建议字幕底线 ≤ ${y}px`,
+          canvasLabels: {
+            topZone: '顶部导航遮挡区',
+            rightZone: '右侧互动按钮区',
+            bottomZone: '底部文案与进度条遮挡区',
+            safeZone: '核心安全可视区',
+            subtitleLine: '字幕安全基线',
+            navTabsDouyin: ['商城', '关注', '推荐'],
+            navTabsTiktok: ['关注', '推荐'],
+            reelsTop: 'Reels',
+            xhsFollow: '关注',
+            xhsInput: '说点什么...',
+            creatorHandle: '@SafeFrame剪辑室',
+            captionLine1: '这条字幕位置如果没预留安全区，发布后会被文案直接盖住！',
+            captionLine2: '#剪辑干货 #短视频运营 #封面设计',
+            audioText: '♪ 原声 - SafeFrame 沉浸式片头配乐 · 00:42',
+          },
+          tableSectionTitle: '主流短视频平台安全区像素对照表 (2026 标准参考)',
+          tableSectionSub: '剪辑软件（剪映、CapCut、Premiere Pro、Final Cut Pro）中可直接参考以下像素留白设置参考线，避免字幕与关键卖点被遮挡。',
+          th: {
+            platform: '平台',
+            ratio: '画幅比例',
+            resolution: '标准分辨率',
+            top: '顶部避让',
+            bottom: '底部避让',
+            right: '右侧避让',
+            safeArea: '推荐核心安全区',
+          },
+          faqSectionTitle: '常见问题解答 (FAQ)',
+          faqSectionSub: '关于短视频画面防遮挡、跨平台发布适配与本地隐私保护的实用说明。',
+          faqs: [
+            {
+              q: '为什么我剪好的字幕在手机上看总是被文案或点赞按钮挡住？',
+              a: '抖音、TikTok 和 Reels 等 App 会在不同屏幕比例（如 19.5:9 全面屏与 16:9 屏幕）上动态叠加顶部状态栏、右侧互动图标和底部多行文案。如果不提前预留底部 22%～24% 和右侧 15%～17% 的避让空间，字幕、LOGO 或商品贴纸就会与平台 UI 重叠。',
+            },
+            {
+              q: '1080 × 1920 竖屏视频的字幕最好放在什么高度？',
+              a: '为了同时兼容抖音、TikTok、Reels 和视频号，建议把单行或双行主字幕的底边控制在画布高度的 72%～75% 处（即距离顶部约 1380px～1440px，距离底部留出至少 480px）。开启本工具的“辅助参考线”即可直观看到黄色字幕安全基线。',
+            },
+            {
+              q: '我上传的未发布视频截图和品牌封面安全吗？会上传服务器吗？',
+              a: '绝对安全。SafeFrame 是 100% 纯前端静态工具，所有图片读取、遮罩叠加和 PNG 导出均在您的浏览器本地通过 HTML5 Canvas 离线完成，不会向任何服务器发送网络请求，甚至断网后依然可以正常使用。',
+            },
+            {
+              q: '小红书 3:4 封面和抖音 9:16 竖屏有什么主要区别？',
+              a: '小红书信息流和详情页主推 3:4 比例（标准分辨率 1080 × 1440 px），顶部和底部操作栏占比相对更小（顶部约 10%、底部约 16%），且没有右侧一整列悬浮大图标，因此在居中排版大字标题时可利用的横向宽度更大。',
+            },
+          ],
+          footerCopyright: '© 2026 SafeFrame Micro-Tool Studio. 纯前端零服务器架构演示。',
+          proPill: 'Pro 批量模式（即将上线 · $2.99 买断解锁）',
+          modalTitle: 'SafeFrame Pro — 批量质检模式',
+          modalPrice: '一次性买断 $2.99 · 免登录即开即用',
+          modalFeatures: [
+            '一次拖入最多 50 张视频封面 / 分镜图，自动批量生成安全区检测报告',
+            '一键同时对比 4 大平台叠加视图，支持导出剪映 / PR 透明 PNG 遮罩层',
+            '自定义品牌团队专属安全框（如直播间贴片、电商购物车弹窗避让区）',
+          ],
+          modalNote: '此弹窗用于演示纯前端微工具的轻量化变现结构：单张检测永久免费承接自然搜索流量，批量生产力功能通过 Lemon Squeezy / Paddle 一次买断全自动收款。',
+          modalClose: '知道了',
+          toasts: {
+            exported: '已导出高清安全区检测图 (PNG)',
+            loadedFile: (name) => `已加载本地图片：${name}`,
+            loadedSample1: '已切换至示例 1：竖屏剧情字幕画面',
+            loadedSample2: '已切换至示例 2：宽银幕黑边电影帧',
+            invalidFile: '请上传 JPG、PNG 或 WebP 格式的图片文件',
+            exportErr: '导出图片时出现异常，请重试',
+          },
+        },
+
+        en: {
+          htmlLang: 'en',
+          pageTitle: 'SafeFrame — Short-Form Video Safe Zone Previewer | TikTok / Reels / Douyin',
+          headerTagline: 'Short-Form Video Safe Zone Previewer',
+          privacyBadge: '100% Client-Side · Images Never Leave Your Device',
+          uploadSectionTitle: 'Upload Frame / Cover',
+          dropZoneTitle: 'Drag & drop image here, or click to browse',
+          dropZoneSub: 'Supports JPG / PNG / WebP · Paste (Ctrl+V) also supported',
+          sample1Btn: 'Sample 1: Vertical Drama + Subtitles',
+          sample2Btn: 'Sample 2: 2.35:1 Widescreen Letterbox',
+          sample1Tag: 'Sample 1: Vertical Drama',
+          sample2Tag: 'Sample 2: Widescreen Cinema',
+          platformSectionTitle: 'Target Platform Preset',
+          platforms: {
+            douyin: 'Douyin',
+            tiktok: 'TikTok',
+            reels: 'Reels / Shorts',
+            xhs: 'Xiaohongshu (RED)',
+          },
+          fitModeLabel: 'Image Fit Mode',
+          fitCover: 'Fill Frame (Cover)',
+          fitContain: 'Show Full (Contain)',
+          overlaySectionTitle: 'Overlay Masks & Guides',
+          toggleDangerTitle: 'Danger Zone Masks',
+          toggleDangerSub: 'Highlight top nav, right icon column & bottom caption zones',
+          toggleUiTitle: 'Realistic Platform UI',
+          toggleUiSub: 'Simulate avatar, like/comment icons, caption & progress bar',
+          toggleGuidesTitle: 'Composition & Safe Guides',
+          toggleGuidesSub: 'Center crosshair, Rule of Thirds & subtitle baseline',
+          opacityLabel: 'Overlay Opacity',
+          exportBtn: 'Export Proof Image (PNG)',
+          previewHeaderTitle: 'Live Smartphone Safe Zone Preview',
+          legendDanger: 'Danger Zone',
+          legendSafe: 'Safe Area',
+          legendSubtitle: 'Subtitle Line',
+          specResLabel: 'Canvas Resolution',
+          specSafeBoxLabel: 'Core Safe Area',
+          specVerticalLabel: 'Top / Bottom Margin',
+          specRightLabel: 'Right Icon Margin',
+          specCoordFmt: (w, top, bottomY) => `Safe Coordinates: X [0 → ${w}px] · Y [${top} → ${bottomY}px]`,
+          specSubtitleFmt: (y) => `Recommended Subtitle Baseline ≤ ${y}px`,
+          canvasLabels: {
+            topZone: 'TOP NAV DANGER ZONE',
+            rightZone: 'UI ICONS',
+            bottomZone: 'BOTTOM CAPTION & PROGRESS BAR ZONE',
+            safeZone: 'SAFE ZONE',
+            subtitleLine: 'SUBTITLE SAFE BASELINE',
+            navTabsDouyin: ['Shop', 'Following', 'For You'],
+            navTabsTiktok: ['Following', 'For You'],
+            reelsTop: 'Reels',
+            xhsFollow: 'Follow',
+            xhsInput: 'Say something...',
+            creatorHandle: '@SafeFrameStudio',
+            captionLine1: 'Subtitles placed below the safe baseline get covered by captions!',
+            captionLine2: '#VideoEditing #SafeZone #CreatorTips',
+            audioText: '♪ Original Audio - SafeFrame Studio Mix · 00:42',
+          },
+          tableSectionTitle: 'Short-Form Video Safe Zone Pixel Cheat Sheet (2026)',
+          tableSectionSub: 'Use these exact pixel margins in CapCut, Premiere Pro, DaVinci Resolve, or Final Cut Pro to keep hooks, captions, and logos unobstructed.',
+          th: {
+            platform: 'Platform',
+            ratio: 'Aspect Ratio',
+            resolution: 'Resolution',
+            top: 'Top Margin',
+            bottom: 'Bottom Margin',
+            right: 'Right Margin',
+            safeArea: 'Core Safe Box',
+          },
+          faqSectionTitle: 'Frequently Asked Questions (FAQ)',
+          faqSectionSub: 'Practical guidance on safe zones, subtitle placement, 1080×1920 dimensions, and client-side privacy.',
+          faqs: [
+            {
+              q: 'What is a short-form video safe zone and why do captions get cropped?',
+              a: 'TikTok, Instagram Reels, YouTube Shorts, and Douyin overlay navigation tabs at the top, engagement buttons along the right edge, and captions plus audio tickers at the bottom. Keeping key text inside the safe zone guarantees readability across all phone aspect ratios.',
+            },
+            {
+              q: 'Where should I place subtitles on a 1080 × 1920 vertical video?',
+              a: 'For cross-platform safety (TikTok + Reels + Shorts), position the bottom edge of your subtitles around 72%–75% of the frame height (roughly 1380px–1440px from the top, leaving at least 480px clear at the bottom). Toggle "Composition & Safe Guides" to see the amber baseline.',
+            },
+            {
+              q: 'Are my unreleased video frames or client thumbnails uploaded to a server?',
+              a: 'Never. SafeFrame runs 100% locally in your browser using HTML5 Canvas. No image bytes are ever sent over the network—you can even disconnect from Wi-Fi and continue previewing and exporting PNGs.',
+            },
+            {
+              q: 'How does Xiaohongshu (RED) 3:4 differ from 9:16 vertical video?',
+              a: 'Xiaohongshu favors 3:4 vertical covers (1080 × 1440 px) with slimmer top (10%) and bottom (16%) bars and no full-height right icon stack, giving designers wider horizontal space for bold cover typography.',
+            },
+          ],
+          footerCopyright: '© 2026 SafeFrame Micro-Tool Studio. Zero-backend client-side architecture demo.',
+          proPill: 'Pro Batch Mode (Coming Soon · $2.99 Unlock)',
+          modalTitle: 'SafeFrame Pro — Batch QC Mode',
+          modalPrice: 'One-Time $2.99 Unlock · No Account Required',
+          modalFeatures: [
+            'Drop up to 50 thumbnails or video frames at once for instant batch safe-zone checks',
+            'Export transparent PNG safe-zone overlay templates for CapCut, Premiere Pro & Resolve',
+            'Save custom client/livestream safe zones (e.g., TikTok Shop product cards)',
+          ],
+          modalNote: 'This modal demonstrates solo micro-tool monetization: free single-file checks capture organic search traffic, while batch exports unlock via a one-time Lemon Squeezy / Paddle checkout.',
+          modalClose: 'Got it',
+          toasts: {
+            exported: 'Safe-zone proof image exported (PNG)',
+            loadedFile: (name) => `Loaded local image: ${name}`,
+            loadedSample1: 'Loaded Sample 1: Vertical Drama + Subtitles',
+            loadedSample2: 'Loaded Sample 2: Widescreen Letterbox',
+            invalidFile: 'Please select a valid JPG, PNG, or WebP image',
+            exportErr: 'Failed to export PNG. Please try again.',
+          },
+        },
+
+        ja: {
+          htmlLang: 'ja',
+          pageTitle: 'SafeFrame — ショート動画セーフゾーン確認ツール | TikTok / Reels / 抖音',
+          headerTagline: 'ショート動画セーフゾーン確認ツール',
+          privacyBadge: '100% ローカル処理 · 画像はサーバーへ送信されません',
+          uploadSectionTitle: '画像 / サムネイルを読み込む',
+          dropZoneTitle: 'ここに画像をドラッグ＆ドロップ、またはクリック',
+          dropZoneSub: 'JPG / PNG / WebP 対応 · ペースト (Ctrl+V) でも読込可能',
+          sample1Btn: 'サンプル 1：縦型ドラマ字幕シーン',
+          sample2Btn: 'サンプル 2：シネマスコープ黒帯フレーム',
+          sample1Tag: 'サンプル 1：縦型ドラマ',
+          sample2Tag: 'サンプル 2：シネマ黒帯',
+          platformSectionTitle: 'プラットフォームを選択',
+          platforms: {
+            douyin: '抖音 (Douyin)',
+            tiktok: 'TikTok',
+            reels: 'Reels / Shorts',
+            xhs: '小紅書 (RED)',
+          },
+          fitModeLabel: '画像フィット方式',
+          fitCover: '画面いっぱいに表示 (Cover)',
+          fitContain: '全体を表示 (Contain)',
+          overlaySectionTitle: '表示レイヤーとガイド線',
+          toggleDangerTitle: 'UI 重なり警戒エリア',
+          toggleDangerSub: '上部ナビ・右側アイコン・下部キャプション領域を可視化',
+          toggleUiTitle: '実際のアプリ UI モックアップ',
+          toggleUiSub: 'アイコン・いいね数・アカウント名・字幕バーを再現',
+          toggleGuidesTitle: '構図・字幕ガイド線',
+          toggleGuidesSub: '中央クロスヘア・三分割法・字幕推奨ベースライン',
+          opacityLabel: 'マスク不透明度',
+          exportBtn: '確認用画像を書き出す (PNG)',
+          previewHeaderTitle: 'リアルタイム端末セーフゾーン表示',
+          legendDanger: 'UI 重なり危険域',
+          legendSafe: 'セーフゾーン',
+          legendSubtitle: '字幕基準線',
+          specResLabel: 'キャンバス解像度',
+          specSafeBoxLabel: '推奨セーフエリア',
+          specVerticalLabel: '上部 / 下部余白',
+          specRightLabel: '右側アイコン余白',
+          specCoordFmt: (w, top, bottomY) => `安全座標範囲：X [0 → ${w}px] · Y [${top} → ${bottomY}px]`,
+          specSubtitleFmt: (y) => `推奨字幕ライン ≤ ${y}px`,
+          canvasLabels: {
+            topZone: '上部UI重なりエリア',
+            rightZone: '右側ボタン',
+            bottomZone: '下部キャプション・シークバー重なりエリア',
+            safeZone: 'セーフゾーン',
+            subtitleLine: '字幕安全ライン',
+            navTabsDouyin: ['ショップ', 'フォロー中', 'おすすめ'],
+            navTabsTiktok: ['フォロー中', 'おすすめ'],
+            reelsTop: 'リール',
+            xhsFollow: 'フォロー',
+            xhsInput: 'コメントを追加...',
+            creatorHandle: '@SafeFrame編集室',
+            captionLine1: '字幕が安全ラインより下にあると、投稿後に説明文と重なります！',
+            captionLine2: '#動画編集 #セーフゾーン #ショート動画',
+            audioText: '♪ オリジナル楽曲 - SafeFrame Studio Mix · 00:42',
+          },
+          tableSectionTitle: '主要ショート動画プラットフォーム セーフゾーン早見表 (2026)',
+          tableSectionSub: 'CapCut・Premiere Pro・DaVinci Resolve・Final Cut Pro でのテロップ配置やガイド設定の基準値としてご活用ください。',
+          th: {
+            platform: '媒体',
+            ratio: 'アスペクト比',
+            resolution: '推奨解像度',
+            top: '上部余白',
+            bottom: '下部余白',
+            right: '右側余白',
+            safeArea: '推奨セーフ領域',
+          },
+          faqSectionTitle: 'よくある質問 (FAQ)',
+          faqSectionSub: 'セーフゾーンの考え方、テロップ位置のコツ、ローカル処理の安全性について。',
+          faqs: [
+            {
+              q: 'なぜ縦型動画のテロップは投稿後にボタンや説明文と被ってしまうのですか？',
+              a: 'TikTok・Instagram Reels・YouTube Shorts などのアプリでは、画面上部のタブ、右端のアクションボタン、下部のキャプションや楽曲情報が動画の上に重ねて表示されるためです。事前に下部 22〜24%・右側 15〜17% の余白を確保することで視認性を守れます。',
+            },
+            {
+              q: '1080 × 1920 動画でテロップを置くベストな高さは？',
+              a: '複数媒体へクロスポストする場合、テロップの下端を画面高さの 72〜75% 付近（上から約 1380〜1440px、下端から 480px 以上空ける）に収めるのが最も安全です。「構図・字幕ガイド線」をオンにすると黄色い基準線を確認できます。',
+            },
+            {
+              q: 'アップロードした未公開サムネイルは外部サーバーに保存されますか？',
+              a: 'いいえ、一切送信されません。SafeFrame はブラウザ内の HTML5 Canvas のみで完結する 100% ローカル処理ツールのため、オフライン環境でも安全に動作します。',
+            },
+            {
+              q: '小紅書 (RED) の 3:4 と TikTok の 9:16 はどう違いますか？',
+              a: '小紅書のフィードでは 3:4（1080 × 1440 px）が主流です。上下の UI 占有率が低く（上 10%・下 16%）、右端の縦長アイコン列もないため、横幅を活かしたキャッチコピー設計がしやすいのが特徴です。',
+            },
+          ],
+          footerCopyright: '© 2026 SafeFrame Micro-Tool Studio. サーバーレス単一ファイル構成デモ。',
+          proPill: 'Pro 一括チェック機能（近日公開 · $2.99 買い切り）',
+          modalTitle: 'SafeFrame Pro — 一括チェックモード',
+          modalPrice: '買い切り $2.99 · アカウント登録不要',
+          modalFeatures: [
+            '最大 50 枚のサムネイル・書き出しフレームを一括ドラッグしてセーフゾーン検証',
+            'CapCut / Premiere Pro ですぐ使える透過 PNG ガイドレイヤーを一括書き出し',
+            'ライブ配信スタンプやEC商品カード用のカスタム安全枠プリセット保存',
+          ],
+          modalNote: 'このモーダルは個人開発マイクロツールの収益化モデル例です。単発チェックを無料開放して検索流入を集め、一括処理のみを買い切り決済で自動販売します。',
+          modalClose: '閉じる',
+          toasts: {
+            exported: '確認用画像を書き出しました (PNG)',
+            loadedFile: (name) => `画像を読み込みました：${name}`,
+            loadedSample1: 'サンプル 1（縦型ドラマ字幕）を読み込みました',
+            loadedSample2: 'サンプル 2（シネマ黒帯フレーム）を読み込みました',
+            invalidFile: 'JPG / PNG / WebP 形式の画像を選択してください',
+            exportErr: '画像の書き出しに失敗しました。再試行してください',
+          },
+        },
+      };
+
+      /* ------------------------------------------------------------------
+         3. APPLICATION STATE
+         ------------------------------------------------------------------ */
+      const state = {
+        lang: 'zh',
+        platform: 'douyin',
+        fitMode: 'cover', // 'cover' | 'contain'
+        showDanger: true,
+        showUI: true,
+        showGuides: true,
+        opacity: 0.55,
+        sourceImage: null, // HTMLCanvasElement or HTMLImageElement
+        sourceType: 'sample1', // 'sample1' | 'sample2' | 'custom'
+        sourceFileName: '',
+        openFaqIndex: 0,
+      };
+
+      /* ------------------------------------------------------------------
+         4. DOM REFERENCES
+         ------------------------------------------------------------------ */
+      const els = {
+        previewCanvas: document.getElementById('previewCanvas'),
+        phoneBezel: document.getElementById('phoneBezel'),
+        screenContainer: document.getElementById('screenContainer'),
+        dynamicIsland: document.getElementById('dynamicIsland'),
+        dropZone: document.getElementById('dropZone'),
+        fileInput: document.getElementById('fileInput'),
+        btnSample1: document.getElementById('btnSample1'),
+        btnSample2: document.getElementById('btnSample2'),
+        chkDanger: document.getElementById('chkDanger'),
+        chkUI: document.getElementById('chkUI'),
+        chkGuides: document.getElementById('chkGuides'),
+        opacitySlider: document.getElementById('opacitySlider'),
+        opacityVal: document.getElementById('opacityVal'),
+        btnExport: document.getElementById('btnExport'),
+        currentSourceLabel: document.getElementById('currentSourceLabel'),
+        imgDimBadge: document.getElementById('imgDimBadge'),
+        specResVal: document.getElementById('specResVal'),
+        specSafeBoxVal: document.getElementById('specSafeBoxVal'),
+        specVerticalVal: document.getElementById('specVerticalVal'),
+        specRightVal: document.getElementById('specRightVal'),
+        specCoordText: document.getElementById('specCoordText'),
+        specSubtitleTip: document.getElementById('specSubtitleTip'),
+        specTableBody: document.getElementById('specTableBody'),
+        faqContainer: document.getElementById('faqContainer'),
+        toast: document.getElementById('toast'),
+        toastText: document.getElementById('toastText'),
+        toastIcon: document.getElementById('toastIcon'),
+        proModal: document.getElementById('proModal'),
+        btnProModal: document.getElementById('btnProModal'),
+        btnCloseModal: document.getElementById('btnCloseModal'),
+        btnCloseModalPrimary: document.getElementById('btnCloseModalPrimary'),
+      };
+
+      /* ------------------------------------------------------------------
+         5. OFFLINE PROCEDURAL SAMPLE GENERATORS (100% CANVAS, ZERO URLS)
+         ------------------------------------------------------------------ */
+      /**
+       * Generates Sample 1: Stylized 9:16 dark cinematic drama frame with
+       * a top title, subject silhouette, right-edge badge, and bottom subtitles
+       * placed deliberately close to the lower danger zone.
+       */
+      function generateSample1Canvas(lang) {
+        const c = document.createElement('canvas');
+        c.width = 1080;
+        c.height = 1920;
+        const ctx = c.getContext('2d');
+
+        // Deep dramatic nocturnal cinema background
+        const bgGrad = ctx.createLinearGradient(0, 0, 1080, 1920);
+        bgGrad.addColorStop(0, '#091120');
+        bgGrad.addColorStop(0.45, '#13223b');
+        bgGrad.addColorStop(0.8, '#191429');
+        bgGrad.addColorStop(1, '#08090f');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, 1080, 1920);
+
+        // Volumetric key light glow behind subject
+        const radial1 = ctx.createRadialGradient(540, 740, 40, 540, 740, 560);
+        radial1.addColorStop(0, 'rgba(99, 102, 241, 0.55)');
+        radial1.addColorStop(0.5, 'rgba(56, 189, 248, 0.16)');
+        radial1.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = radial1;
+        ctx.fillRect(0, 0, 1080, 1920);
+
+        // Warm amber neon city accent light from right
+        const radial2 = ctx.createRadialGradient(930, 1120, 20, 930, 1120, 460);
+        radial2.addColorStop(0, 'rgba(245, 158, 11, 0.35)');
+        radial2.addColorStop(0.6, 'rgba(244, 63, 94, 0.12)');
+        radial2.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = radial2;
+        ctx.fillRect(0, 0, 1080, 1920);
+
+        // Stylized bokeh lights
+        const bokeh = [
+          [160, 430, 65, 'rgba(56,189,248,0.14)'],
+          [890, 520, 88, 'rgba(244,63,94,0.12)'],
+          [220, 1020, 50, 'rgba(251,191,36,0.16)'],
+          [840, 880, 42, 'rgba(129,140,248,0.22)'],
+          [320, 620, 28, 'rgba(255,255,255,0.12)'],
+        ];
+        bokeh.forEach(([x, y, r, color]) => {
+          ctx.beginPath();
+          ctx.arc(x, y, r, 0, Math.PI * 2);
+          ctx.fillStyle = color;
+          ctx.fill();
+        });
+
+        // Dramatic rain streaks
+        ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+        ctx.lineWidth = 2;
+        for (let i = 0; i < 42; i++) {
+          const rx = ((i * 97) % 1080);
+          const ry = ((i * 193) % 1700);
+          ctx.beginPath();
+          ctx.moveTo(rx, ry);
+          ctx.lineTo(rx - 14, ry + 75);
+          ctx.stroke();
+        }
+
+        // Stylized Center Protagonist Bust Silhouette with Rim Lighting
+        ctx.save();
+        // Shoulders & coat
+        ctx.beginPath();
+        ctx.moveTo(190, 1520);
+        ctx.quadraticCurveTo(240, 1060, 410, 995);
+        ctx.lineTo(670, 995);
+        ctx.quadraticCurveTo(840, 1060, 890, 1520);
+        ctx.closePath();
+        const bodyGrad = ctx.createLinearGradient(250, 980, 860, 1460);
+        bodyGrad.addColorStop(0, '#1e293b');
+        bodyGrad.addColorStop(0.5, '#0f172a');
+        bodyGrad.addColorStop(1, '#1e1b2e');
+        ctx.fillStyle = bodyGrad;
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = 'rgba(129, 140, 248, 0.55)';
+        ctx.stroke();
+
+        // Collar V-shape detail
+        ctx.beginPath();
+        ctx.moveTo(455, 995);
+        ctx.lineTo(540, 1170);
+        ctx.lineTo(625, 995);
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.45)';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        // Neck & Head
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(488, 890, 104, 120);
+
+        ctx.beginPath();
+        ctx.ellipse(540, 745, 138, 175, 0, 0, Math.PI * 2);
+        const headGrad = ctx.createLinearGradient(400, 620, 680, 860);
+        headGrad.addColorStop(0, '#1e293b');
+        headGrad.addColorStop(0.65, '#0f172a');
+        headGrad.addColorStop(1, '#312e81');
+        ctx.fillStyle = headGrad;
+        ctx.fill();
+        // Rim light arc on right side of face
+        ctx.beginPath();
+        ctx.arc(540, 745, 142, -0.7, 0.9);
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.75)';
+        ctx.lineWidth = 6;
+        ctx.stroke();
+        ctx.restore();
+
+        // Subtle dark vignette at bottom
+        const vig = ctx.createLinearGradient(0, 1250, 0, 1920);
+        vig.addColorStop(0, 'rgba(5,7,12,0)');
+        vig.addColorStop(0.65, 'rgba(5,7,12,0.78)');
+        vig.addColorStop(1, 'rgba(5,7,12,0.95)');
+        ctx.fillStyle = vig;
+        ctx.fillRect(0, 1250, 1080, 670);
+
+        // Top Episode Hook Banner (positioned intentionally close to top safe margin)
+        const topTitle = lang === 'en' ? 'EP.03 · THE MIDNIGHT PLOT TWIST'
+          : lang === 'ja' ? '第3話・深夜の衝撃ラスト'
+          : '第 3 集 · 深夜高能反转结局';
+        ctx.save();
+        drawRoundedRect(ctx, 180, 265, 720, 76, 18);
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.72)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.7)';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        ctx.fillStyle = '#fef3c7';
+        ctx.font = '700 36px Inter, "PingFang SC", "Hiragino Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(topTitle, 540, 304);
+        ctx.restore();
+
+        // Floating Callout Tag near Right Edge (demonstrates right icon overlap risk!)
+        const rightTag = lang === 'en' ? 'CLUE #2 →'
+          : lang === 'ja' ? '重要伏線 →'
+          : '关键线索 →';
+        ctx.save();
+        drawRoundedRect(ctx, 795, 1080, 245, 58, 12);
+        ctx.fillStyle = 'rgba(239, 68, 68, 0.85)';
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 28px Inter, "PingFang SC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(rightTag, 917, 1110);
+        ctx.restore();
+
+        // Bottom Subtitle Block (intentionally sitting right on the danger boundary ~1510px)
+        const subLine1 = lang === 'en' ? '"If subtitles sit down here at 1540px,'
+          : lang === 'ja' ? '「字幕をこの高さ(1540px)に置くと、'
+          : '「如果字幕再往下放一点点，';
+        const subLine2 = lang === 'en' ? 'platform captions will cover them!"'
+          : lang === 'ja' ? '説明文と完全に重なってしまいます！」'
+          : '发布后就会被底部文案彻底挡住！」';
+
+        ctx.save();
+        ctx.font = '800 44px Inter, "PingFang SC", "Hiragino Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        // Thick cinematic black stroke + bright amber-yellow fill
+        ctx.lineWidth = 11;
+        ctx.strokeStyle = 'rgba(0, 0, 0, 0.92)';
+        ctx.lineJoin = 'round';
+        ctx.strokeText(subLine1, 540, 1485);
+        ctx.strokeText(subLine2, 540, 1550);
+
+        ctx.fillStyle = '#fde047';
+        ctx.fillText(subLine1, 540, 1485);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(subLine2, 540, 1550);
+        ctx.restore();
+
+        return c;
+      }
+
+      /**
+       * Generates Sample 2: 9:16 canvas with 2.35:1 widescreen cinematic shot
+       * inside top & bottom matte black bars, floating header text, and cinema subtitles.
+       */
+      function generateSample2Canvas(lang) {
+        const c = document.createElement('canvas');
+        c.width = 1080;
+        c.height = 1920;
+        const ctx = c.getContext('2d');
+
+        // Matte black letterbox background
+        ctx.fillStyle = '#07080c';
+        ctx.fillRect(0, 0, 1080, 1920);
+
+        // 2.35:1 Widescreen frame area in the center (1080 x 460 -> y from 680 to 1140)
+        const wy = 670;
+        const wh = 470;
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, wy, 1080, wh);
+        ctx.clip();
+
+        // Sunset Cyberpunk Horizon Sky
+        const sky = ctx.createLinearGradient(0, wy, 0, wy + wh);
+        sky.addColorStop(0, '#0f172a');
+        sky.addColorStop(0.38, '#4c1d95');
+        sky.addColorStop(0.68, '#e11d48');
+        sky.addColorStop(0.84, '#f59e0b');
+        sky.addColorStop(1, '#1e1b4b');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, wy, 1080, wh);
+
+        // Glowing setting sun
+        const sunGrad = ctx.createRadialGradient(540, wy + 275, 10, 540, wy + 275, 155);
+        sunGrad.addColorStop(0, '#fef08a');
+        sunGrad.addColorStop(0.5, '#fb923c');
+        sunGrad.addColorStop(1, 'rgba(244, 63, 94, 0)');
+        ctx.fillStyle = sunGrad;
+        ctx.beginPath();
+        ctx.arc(540, wy + 275, 155, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Mountain silhouette layer
+        ctx.beginPath();
+        ctx.moveTo(0, wy + 340);
+        ctx.lineTo(180, wy + 210);
+        ctx.lineTo(350, wy + 290);
+        ctx.lineTo(520, wy + 225);
+        ctx.lineTo(710, wy + 305);
+        ctx.lineTo(890, wy + 195);
+        ctx.lineTo(1080, wy + 310);
+        ctx.lineTo(1080, wy + wh);
+        ctx.lineTo(0, wy + wh);
+        ctx.closePath();
+        ctx.fillStyle = '#0c101d';
+        ctx.fill();
+
+        // Reflective water horizon
+        const water = ctx.createLinearGradient(0, wy + 330, 0, wy + wh);
+        water.addColorStop(0, '#1e1b4b');
+        water.addColorStop(1, '#090d16');
+        ctx.fillStyle = water;
+        ctx.fillRect(0, wy + 335, 1080, 140);
+
+        // Sun shimmer lines on water
+        ctx.fillStyle = 'rgba(253, 224, 71, 0.55)';
+        for (let i = 0; i < 8; i++) {
+          const w = 150 - i * 16;
+          ctx.fillRect(540 - w / 2, wy + 345 + i * 14, w, 4);
+        }
+
+        // Subtle widescreen top/bottom hairline
+        ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(0, wy, 1080, wh);
+        ctx.restore();
+
+        // Top Floating Title in Upper Black Bar (Safely inside safe zone)
+        ctx.save();
+        ctx.textAlign = 'center';
+        ctx.fillStyle = 'rgba(255,255,255,0.45)';
+        ctx.font = '600 24px Inter, sans-serif';
+        ctx.fillText('A CINEMA 2.35:1 ASPECT RATIO PREVIEW', 540, 495);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 54px Inter, "PingFang SC", sans-serif';
+        const filmTitle = lang === 'en' ? 'THE LAST HORIZON'
+          : lang === 'ja' ? '最後の地平線 · HORIZON'
+          : '最后的水平线 · HORIZON';
+        ctx.fillText(filmTitle, 540, 565);
+        ctx.restore();
+
+        // Lower Black Bar Bilingual Subtitles (positioned neatly above subtitle baseline)
+        ctx.save();
+        ctx.textAlign = 'center';
+        const mainSub = lang === 'en' ? 'Keep widescreen subtitles above the safe baseline.'
+          : lang === 'ja' ? '黒帯エリアの字幕は安全ラインより上に配置しましょう'
+          : '宽银幕黑边字幕，刚好卡在安全基线之上最舒服';
+        ctx.fillStyle = '#f8fafc';
+        ctx.font = '600 36px Inter, "PingFang SC", "Hiragino Sans", sans-serif';
+        ctx.fillText(mainSub, 540, 1265);
+
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '500 24px Inter, sans-serif';
+        ctx.fillText('SAFE ZONE VERIFIED · 24FPS ANAMORPHIC', 540, 1320);
+        ctx.restore();
+
+        return c;
+      }
+
+      /* ------------------------------------------------------------------
+         6. CORE RENDERING ENGINE (SHARED BY LIVE PREVIEW & HIGH-RES EXPORT)
+         ------------------------------------------------------------------ */
+      /**
+       * Renders the complete composited frame (source image + danger masks +
+       * guide lines + realistic platform UI mockup) onto any target canvas
+       * context at full native resolution (1080x1920 or 1080x1440).
+       */
+      function renderSafeFrame(ctx, W, H, cfg) {
+        const p = PLATFORMS[cfg.platform];
+        const dict = I18N[cfg.lang];
+
+        // Clear background
+        ctx.clearRect(0, 0, W, H);
+        ctx.fillStyle = '#050609';
+        ctx.fillRect(0, 0, W, H);
+
+        // 1) Draw Loaded Image (Cover or Contain)
+        if (cfg.sourceImage) {
+          drawImageFitted(ctx, cfg.sourceImage, W, H, cfg.fitMode);
+        }
+
+        // Compute exact pixel margins
+        const topH = Math.round(H * p.topPct);
+        const bottomH = Math.round(H * p.bottomPct);
+        const bottomY = H - bottomH;
+        const rightW = Math.round(W * p.rightPct);
+        const rightX = W - rightW;
+        // Right danger zone spans bottom `rightHeightPct`, stopping cleanly at `bottomY` to prevent double alpha overlap
+        const rightTopY = Math.max(topH, Math.round(H * (1 - p.rightHeightPct)));
+        const rightZoneH = Math.max(0, bottomY - rightTopY);
+
+        // 2) Draw Danger Zone Masks (semi-transparent red + subtle diagonal hatch)
+        if (cfg.showDanger) {
+          ctx.save();
+          const fillAlpha = cfg.opacity * 0.62;
+          const borderAlpha = Math.min(0.95, cfg.opacity + 0.25);
+
+          // Create crisp diagonal stripe pattern for danger regions
+          const hatchPattern = createDangerHatchPattern(ctx, cfg.opacity);
+
+          // Top Zone
+          ctx.fillStyle = `rgba(239, 68, 68, ${fillAlpha})`;
+          ctx.fillRect(0, 0, W, topH);
+          ctx.fillStyle = hatchPattern;
+          ctx.fillRect(0, 0, W, topH);
+
+          // Bottom Zone
+          ctx.fillStyle = `rgba(239, 68, 68, ${fillAlpha})`;
+          ctx.fillRect(0, bottomY, W, bottomH);
+          ctx.fillStyle = hatchPattern;
+          ctx.fillRect(0, bottomY, W, bottomH);
+
+          // Right Zone (non-overlapping L-segment above bottom zone)
+          if (rightZoneH > 0) {
+            ctx.fillStyle = `rgba(245, 158, 11, ${fillAlpha * 0.92})`;
+            ctx.fillRect(rightX, rightTopY, rightW, rightZoneH);
+            ctx.fillStyle = hatchPattern;
+            ctx.fillRect(rightX, rightTopY, rightW, rightZoneH);
+          }
+
+          // Crisp red boundary borders
+          ctx.strokeStyle = `rgba(248, 113, 113, ${borderAlpha})`;
+          ctx.lineWidth = 3;
+          // Top line
+          ctx.beginPath();
+          ctx.moveTo(0, topH);
+          ctx.lineTo(W, topH);
+          ctx.stroke();
+          // Bottom line
+          ctx.beginPath();
+          ctx.moveTo(0, bottomY);
+          ctx.lineTo(W, bottomY);
+          ctx.stroke();
+          // Right column boundary
+          if (rightZoneH > 0) {
+            ctx.strokeStyle = `rgba(251, 191, 36, ${borderAlpha})`;
+            ctx.beginPath();
+            ctx.moveTo(rightX, bottomY);
+            ctx.lineTo(rightX, rightTopY);
+            ctx.lineTo(W, rightTopY);
+            ctx.stroke();
+          }
+
+          // Safe Zone Emerald Dashed Outline
+          ctx.save();
+          ctx.setLineDash([16, 12]);
+          ctx.strokeStyle = `rgba(52, 211, 153, ${Math.min(0.95, cfg.opacity + 0.3)})`;
+          ctx.lineWidth = 3.5;
+          ctx.beginPath();
+          ctx.moveTo(4, topH + 4);
+          ctx.lineTo(W - 4, topH + 4);
+          ctx.lineTo(W - 4, rightTopY - 4);
+          ctx.lineTo(rightX - 4, rightTopY - 4);
+          ctx.lineTo(rightX - 4, bottomY - 4);
+          ctx.lineTo(4, bottomY - 4);
+          ctx.closePath();
+          ctx.stroke();
+          ctx.restore();
+
+          // Zone Measurement Pill Badges
+          drawZonePill(ctx, W / 2, topH / 2 + 12, `${dict.canvasLabels.topZone} · ${Math.round(p.topPct * 100)}% (${topH}px)`, 'rgba(127, 29, 29, 0.88)', '#fecaca');
+          drawZonePill(ctx, W / 2, bottomY + bottomH / 2, `${dict.canvasLabels.bottomZone} · ${Math.round(p.bottomPct * 100)}% (${bottomH}px)`, 'rgba(127, 29, 29, 0.88)', '#fecaca');
+
+          // Vertical rotated badge on right column
+          if (rightZoneH > 160) {
+            ctx.save();
+            ctx.translate(rightX + rightW / 2, rightTopY + rightZoneH / 2);
+            ctx.rotate(-Math.PI / 2);
+            drawZonePill(ctx, 0, 0, `${dict.canvasLabels.rightZone} · ${Math.round(p.rightPct * 100)}% (${rightW}px)`, 'rgba(120, 53, 15, 0.9)', '#fde68a');
+            ctx.restore();
+          }
+
+          ctx.restore();
+        }
+
+        // 3) Draw Helper Guides (Rule of Thirds, Center Crosshair, Subtitle Baseline)
+        if (cfg.showGuides) {
+          ctx.save();
+          // Rule of Thirds Grid
+          ctx.strokeStyle = 'rgba(255, 255, 255, 0.24)';
+          ctx.lineWidth = 2;
+          ctx.setLineDash([8, 10]);
+          [W / 3, (W * 2) / 3].forEach((x) => {
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, H);
+            ctx.stroke();
+          });
+          [H / 3, (H * 2) / 3].forEach((y) => {
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(W, y);
+            ctx.stroke();
+          });
+
+          // Center Crosshair
+          ctx.setLineDash([]);
+          ctx.strokeStyle = 'rgba(129, 140, 248, 0.78)';
+          ctx.lineWidth = 3;
+          const cx = W / 2;
+          const cy = H / 2;
+          ctx.beginPath();
+          ctx.moveTo(cx - 34, cy);
+          ctx.lineTo(cx + 34, cy);
+          ctx.moveTo(cx, cy - 34);
+          ctx.lineTo(cx, cy + 34);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(cx, cy, 10, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Subtitle Safe Baseline (Amber dashed line)
+          const subY = Math.round(H * p.subtitleLinePct);
+          ctx.strokeStyle = '#fbbf24';
+          ctx.lineWidth = 3.5;
+          ctx.setLineDash([14, 10]);
+          ctx.beginPath();
+          ctx.moveTo(0, subY);
+          ctx.lineTo(rightX, subY);
+          ctx.stroke();
+
+          // Subtitle Baseline Label Pill
+          ctx.setLineDash([]);
+          drawZonePill(ctx, 200, subY - 24, `${dict.canvasLabels.subtitleLine} (${subY}px)`, 'rgba(180, 83, 9, 0.92)', '#fef3c7');
+          ctx.restore();
+        }
+
+        // 4) Draw Realistic Platform UI Mockup
+        if (cfg.showUI) {
+          ctx.save();
+          if (cfg.platform === 'xhs') {
+            drawXiaohongshuUI(ctx, W, H, dict);
+          } else {
+            drawVerticalShortFormUI(ctx, W, H, cfg.platform, dict);
+          }
+          ctx.restore();
+        }
+      }
+
+      /** Draws an image fitted via 'cover' or 'contain' */
+      function drawImageFitted(ctx, img, W, H, fitMode) {
+        const iw = img.naturalWidth || img.width;
+        const ih = img.naturalHeight || img.height;
+        if (!iw || !ih) return;
+
+        const scale = fitMode === 'cover'
+          ? Math.max(W / iw, H / ih)
+          : Math.min(W / iw, H / ih);
+
+        const dw = iw * scale;
+        const dh = ih * scale;
+        const dx = (W - dw) / 2;
+        const dy = (H - dh) / 2;
+        ctx.drawImage(img, dx, dy, dw, dh);
+      }
+
+      /** Creates a subtle diagonal stripe pattern for danger zones */
+      function createDangerHatchPattern(ctx, opacity) {
+        const pCanvas = document.createElement('canvas');
+        pCanvas.width = 28;
+        pCanvas.height = 28;
+        const pCtx = pCanvas.getContext('2d');
+        pCtx.strokeStyle = `rgba(255, 255, 255, ${Math.min(0.24, opacity * 0.3)})`;
+        pCtx.lineWidth = 2;
+        pCtx.beginPath();
+        pCtx.moveTo(-6, 28);
+        pCtx.lineTo(28, -6);
+        pCtx.moveTo(14, 34);
+        pCtx.lineTo(34, 14);
+        pCtx.stroke();
+        return ctx.createPattern(pCanvas, 'repeat');
+      }
+
+      /** Draws a crisp label pill on canvas */
+      function drawZonePill(ctx, cx, cy, text, bgColor, textColor) {
+        ctx.save();
+        ctx.font = '700 22px Inter, "PingFang SC", "Hiragino Sans", sans-serif';
+        const metrics = ctx.measureText(text);
+        const pw = metrics.width + 30;
+        const ph = 38;
+        drawRoundedRect(ctx, cx - pw / 2, cy - ph / 2, pw, ph, 10);
+        ctx.fillStyle = bgColor;
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = textColor;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, cx, cy + 1);
+        ctx.restore();
+      }
+
+      /** Draws a rounded rectangle path */
+      function drawRoundedRect(ctx, x, y, w, h, r) {
+        const radius = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.arcTo(x + w, y, x + w, y + h, radius);
+        ctx.arcTo(x + w, y + h, x, y + h, radius);
+        ctx.arcTo(x, y + h, x, y, radius);
+        ctx.arcTo(x, y, x + w, y, radius);
+        ctx.closePath();
+      }
+
+      /* ------------------------------------------------------------------
+         7. REALISTIC PLATFORM UI MOCKUP RENDERERS (DOUYIN / TIKTOK / REELS / XHS)
+         ------------------------------------------------------------------ */
+      function drawVerticalShortFormUI(ctx, W, H, platform, dict) {
+        // Subtle shadow backdrop for white icons readability
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.72)';
+        ctx.shadowBlur = 10;
+        ctx.shadowOffsetY = 2;
+
+        // A) Mobile Status Bar (Top)
+        ctx.fillStyle = 'rgba(255,255,255,0.9)';
+        ctx.font = '700 28px Inter, sans-serif';
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('9:41', 54, 52);
+
+        // Battery & Signal glyphs top-right
+        ctx.strokeStyle = 'rgba(255,255,255,0.88)';
+        ctx.lineWidth = 3;
+        drawRoundedRect(ctx, W - 110, 39, 54, 26, 6);
+        ctx.stroke();
+        ctx.fillRect(W - 104, 45, 38, 14);
+        ctx.fillRect(W - 53, 47, 5, 10);
+
+        // B) Top Navigation Bar
+        if (platform === 'reels') {
+          ctx.font = '800 40px Inter, sans-serif';
+          ctx.fillStyle = '#ffffff';
+          ctx.textAlign = 'left';
+          ctx.fillText(dict.canvasLabels.reelsTop, 48, 145);
+
+          // Camera icon top-right
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 4;
+          drawRoundedRect(ctx, W - 106, 124, 52, 40, 10);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(W - 80, 144, 11, 0, Math.PI * 2);
+          ctx.stroke();
+        } else {
+          const tabs = platform === 'douyin' ? dict.canvasLabels.navTabsDouyin : dict.canvasLabels.navTabsTiktok;
+          ctx.font = '700 34px Inter, "PingFang SC", "Hiragino Sans", sans-serif';
+          ctx.textAlign = 'center';
+          const spacing = 148;
+          const startX = W / 2 - ((tabs.length - 1) * spacing) / 2;
+          tabs.forEach((label, idx) => {
+            const isActive = idx === tabs.length - 1;
+            ctx.fillStyle = isActive ? '#ffffff' : 'rgba(255,255,255,0.62)';
+            ctx.fillText(label, startX + idx * spacing, 142);
+            if (isActive) {
+              ctx.fillStyle = '#ffffff';
+              drawRoundedRect(ctx, startX + idx * spacing - 30, 168, 60, 6, 3);
+              ctx.fill();
+            }
+          });
+
+          // Magnifying glass search icon top-right
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 4.5;
+          ctx.beginPath();
+          ctx.arc(W - 76, 138, 18, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.moveTo(W - 62, 152);
+          ctx.lineTo(W - 48, 166);
+          ctx.stroke();
+        }
+
+        // C) Right-Side Action Icon Column
+        const colX = W - 82;
+        const baseAvatarY = platform === 'tiktok' ? 920 : platform === 'reels' ? 1050 : 960;
+        const stepY = 148;
+
+        // 1. Creator Avatar + Red '+' Follow Badge
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(colX, baseAvatarY, 44, 0, Math.PI * 2);
+        const avGrad = ctx.createLinearGradient(colX - 44, baseAvatarY - 44, colX + 44, baseAvatarY + 44);
+        avGrad.addColorStop(0, '#6366f1');
+        avGrad.addColorStop(1, '#ec4899');
+        ctx.fillStyle = avGrad;
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+
+        // Avatar initials
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 30px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('SF', colX, baseAvatarY + 1);
+
+        // Plus badge
+        ctx.beginPath();
+        ctx.arc(colX, baseAvatarY + 44, 16, 0, Math.PI * 2);
+        ctx.fillStyle = '#fe2c55';
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 24px Inter, sans-serif';
+        ctx.fillText('+', colX, baseAvatarY + 45);
+        ctx.restore();
+
+        // 2. Heart (Like)
+        drawHeartIcon(ctx, colX, baseAvatarY + stepY, 34, '#fe2c55');
+        drawIconCounter(ctx, colX, baseAvatarY + stepY + 52, '12.8w');
+
+        // 3. Comment Bubble
+        drawCommentIcon(ctx, colX, baseAvatarY + stepY * 2, 32);
+        drawIconCounter(ctx, colX, baseAvatarY + stepY * 2 + 52, '3,421');
+
+        // 4. Bookmark / Star
+        drawStarIcon(ctx, colX, baseAvatarY + stepY * 3, 33);
+        drawIconCounter(ctx, colX, baseAvatarY + stepY * 3 + 52, '2.1w');
+
+        // 5. Share Arrow
+        drawShareIcon(ctx, colX, baseAvatarY + stepY * 4, 32);
+        drawIconCounter(ctx, colX, baseAvatarY + stepY * 4 + 52, '8,902');
+
+        // 6. Spinning Vinyl Music Disc at bottom-right
+        const discY = H - 185;
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(colX, discY, 42, 0, Math.PI * 2);
+        ctx.fillStyle = '#18181b';
+        ctx.fill();
+        ctx.lineWidth = 8;
+        ctx.strokeStyle = '#3f3f46';
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(colX, discY, 16, 0, Math.PI * 2);
+        ctx.fillStyle = '#818cf8';
+        ctx.fill();
+        ctx.restore();
+
+        // D) Bottom Creator Handle, 2-Line Caption, Audio Ticker & Progress Bar
+        const leftPad = 42;
+        const captionBaseY = H - 315;
+
+        ctx.textAlign = 'left';
+        ctx.textBaseline = 'middle';
+
+        // Handle
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '800 34px Inter, "PingFang SC", "Hiragino Sans", sans-serif';
+        ctx.fillText(dict.canvasLabels.creatorHandle, leftPad, captionBaseY);
+
+        // 2-Line Caption
+        ctx.fillStyle = 'rgba(255,255,255,0.92)';
+        ctx.font = '500 28px Inter, "PingFang SC", "Hiragino Sans", sans-serif';
+        ctx.fillText(truncateCanvasText(ctx, dict.canvasLabels.captionLine1, W - 250), leftPad, captionBaseY + 50);
+
+        ctx.fillStyle = 'rgba(255,255,255,0.95)';
+        ctx.font = '700 28px Inter, "PingFang SC", "Hiragino Sans", sans-serif';
+        ctx.fillText(dict.canvasLabels.captionLine2, leftPad, captionBaseY + 94);
+
+        // Scrolling Audio Ticker
+        ctx.fillStyle = 'rgba(255,255,255,0.84)';
+        ctx.font = '500 25px Inter, "PingFang SC", "Hiragino Sans", sans-serif';
+        ctx.fillText(truncateCanvasText(ctx, dict.canvasLabels.audioText, W - 260), leftPad, H - 170);
+
+        // Progress Bar
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = 'rgba(255,255,255,0.28)';
+        drawRoundedRect(ctx, 28, H - 118, W - 56, 6, 3);
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        drawRoundedRect(ctx, 28, H - 118, (W - 56) * 0.42, 6, 3);
+        ctx.fill();
+
+        // Bottom App Tab Bar Skeleton
+        ctx.fillStyle = 'rgba(0,0,0,0.55)';
+        ctx.fillRect(0, H - 95, W, 95);
+        ctx.fillStyle = 'rgba(255,255,255,0.68)';
+        ctx.font = '600 24px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        const navPts = [110, 315, 540, 765, 970];
+        navPts.forEach((nx, i) => {
+          if (i === 2) {
+            // Center '+' Create Button
+            drawRoundedRect(ctx, nx - 38, H - 72, 76, 46, 12);
+            ctx.fillStyle = '#ffffff';
+            ctx.fill();
+            ctx.fillStyle = '#000000';
+            ctx.font = '800 32px Inter, sans-serif';
+            ctx.fillText('+', nx, H - 48);
+          } else {
+            ctx.fillStyle = i === 0 ? '#ffffff' : 'rgba(255,255,255,0.45)';
+            drawRoundedRect(ctx, nx - 26, H - 56, 52, 10, 5);
+            ctx.fill();
+          }
+        });
+      }
+
+      /** Draws authentic Xiaohongshu (RED) 3:4 Note Viewer UI */
+      function drawXiaohongshuUI(ctx, W, H, dict) {
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+        ctx.shadowBlur = 8;
+
+        // Top Bar Background Fade
+        const topFade = ctx.createLinearGradient(0, 0, 0, 150);
+        topFade.addColorStop(0, 'rgba(0,0,0,0.62)');
+        topFade.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = topFade;
+        ctx.fillRect(0, 0, W, 150);
+
+        // Back Chevron '<'
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(64, 54);
+        ctx.lineTo(44, 74);
+        ctx.lineTo(64, 94);
+        ctx.stroke();
+
+        // Author mini avatar + name
+        ctx.beginPath();
+        ctx.arc(124, 74, 28, 0, Math.PI * 2);
+        ctx.fillStyle = '#f43f5e';
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 22px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('SF', 124, 75);
+
+        ctx.textAlign = 'left';
+        ctx.font = '700 28px Inter, "PingFang SC", sans-serif';
+        ctx.fillText('SafeFrame', 168, 75);
+
+        // Red Follow Pill on Right
+        drawRoundedRect(ctx, W - 235, 48, 120, 52, 26);
+        ctx.fillStyle = 'rgba(255, 36, 66, 0.92)';
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 24px Inter, "PingFang SC", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(dict.canvasLabels.xhsFollow, W - 175, 75);
+
+        // Share icon top-right
+        drawShareIcon(ctx, W - 62, 74, 22);
+
+        // Page counter pill '1/6' top-right below bar
+        ctx.shadowBlur = 0;
+        drawRoundedRect(ctx, W - 115, 165, 82, 42, 21);
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.52)';
+        ctx.fill();
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '600 22px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('1/6', W - 74, 187);
+
+        // Carousel Pagination Dots above bottom bar
+        const dotY = H - 205;
+        for (let i = 0; i < 5; i++) {
+          ctx.beginPath();
+          ctx.arc(W / 2 - 44 + i * 22, dotY, i === 0 ? 7 : 5, 0, Math.PI * 2);
+          ctx.fillStyle = i === 0 ? '#ff2442' : 'rgba(255,255,255,0.45)';
+          ctx.fill();
+        }
+
+        // Bottom Interactive Engagement Bar
+        ctx.fillStyle = 'rgba(15, 18, 26, 0.88)';
+        ctx.fillRect(0, H - 165, W, 165);
+        ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(0, H - 165);
+        ctx.lineTo(W, H - 165);
+        ctx.stroke();
+
+        // Comment input pill
+        drawRoundedRect(ctx, 36, H - 125, 460, 74, 37);
+        ctx.fillStyle = 'rgba(255,255,255,0.12)';
+        ctx.fill();
+        ctx.fillStyle = 'rgba(255,255,255,0.55)';
+        ctx.font = '500 26px Inter, "PingFang SC", sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(dict.canvasLabels.xhsInput, 70, H - 87);
+
+        // Bottom-right engagement counters (Heart, Star, Comment)
+        drawHeartIcon(ctx, 595, H - 88, 24, '#ffffff');
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '600 24px Inter, sans-serif';
+        ctx.fillText('4.2k', 632, H - 86);
+
+        drawStarIcon(ctx, 765, H - 88, 24);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText('1.8k', 802, H - 86);
+
+        drawCommentIcon(ctx, 935, H - 88, 23);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText('386', 972, H - 86);
+      }
+
+      /* Canvas Vector Icon Helpers */
+      function drawIconCounter(ctx, x, y, text) {
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 26px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(text, x, y);
+      }
+
+      function drawHeartIcon(ctx, cx, cy, size, fill) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.beginPath();
+        const s = size * 0.55;
+        ctx.moveTo(0, s * 0.9);
+        ctx.bezierCurveTo(-s * 1.9, -s * 0.2, -s * 1.2, -s * 1.7, 0, -s * 0.55);
+        ctx.bezierCurveTo(s * 1.2, -s * 1.7, s * 1.9, -s * 0.2, 0, s * 0.9);
+        ctx.fillStyle = fill;
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawCommentIcon(ctx, cx, cy, size) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.fillStyle = 'rgba(255,255,255,0.95)';
+        ctx.beginPath();
+        ctx.ellipse(0, -2, size, size * 0.82, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(-size * 0.45, size * 0.55);
+        ctx.lineTo(-size * 0.75, size * 1.05);
+        ctx.lineTo(0, size * 0.72);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawStarIcon(ctx, cx, cy, size) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.beginPath();
+        for (let i = 0; i < 5; i++) {
+          const outerA = (i * 72 - 90) * (Math.PI / 180);
+          const innerA = ((i * 72) + 36 - 90) * (Math.PI / 180);
+          const ox = Math.cos(outerA) * size;
+          const oy = Math.sin(outerA) * size;
+          const ix = Math.cos(innerA) * (size * 0.46);
+          const iy = Math.sin(innerA) * (size * 0.46);
+          if (i === 0) ctx.moveTo(ox, oy);
+          else ctx.lineTo(ox, oy);
+          ctx.lineTo(ix, iy);
+        }
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(255,255,255,0.95)';
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawShareIcon(ctx, cx, cy, size) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.fillStyle = 'rgba(255,255,255,0.95)';
+        ctx.beginPath();
+        ctx.moveTo(size * 0.95, -size * 0.15);
+        ctx.lineTo(0, -size * 0.9);
+        ctx.lineTo(0, -size * 0.35);
+        ctx.quadraticCurveTo(-size * 0.95, -size * 0.3, -size * 0.95, size * 0.75);
+        ctx.quadraticCurveTo(-size * 0.45, size * 0.18, 0, size * 0.22);
+        ctx.lineTo(0, size * 0.72);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function truncateCanvasText(ctx, text, maxWidth) {
+        if (ctx.measureText(text).width <= maxWidth) return text;
+        let str = text;
+        while (str.length > 0 && ctx.measureText(str + '…').width > maxWidth) {
+          str = str.slice(0, -1);
+        }
+        return str + '…';
+      }
+
+      /* ------------------------------------------------------------------
+         8. UI SYNCHRONIZATION & RENDER LOOP
+         ------------------------------------------------------------------ */
+      function updatePreviewAndSpecs() {
+        const p = PLATFORMS[state.platform];
+        const dict = I18N[state.lang];
+
+        // Adapt phone frame aspect ratio & dynamic island smoothly
+        els.screenContainer.classList.remove('aspect-[9/16]', 'aspect-[3/4]');
+        els.screenContainer.classList.add(p.aspectClass);
+
+        els.phoneBezel.classList.remove('max-w-[330px]', 'sm:max-w-[355px]', 'max-w-[355px]', 'sm:max-w-[395px]');
+        p.maxWidthClass.split(' ').forEach((cls) => els.phoneBezel.classList.add(cls));
+
+        els.dynamicIsland.style.display = p.hasDynamicIsland ? 'flex' : 'none';
+
+        // Match preview canvas native internal resolution for razor-sharp rendering
+        if (els.previewCanvas.width !== p.width || els.previewCanvas.height !== p.height) {
+          els.previewCanvas.width = p.width;
+          els.previewCanvas.height = p.height;
+        }
+        const ctx = els.previewCanvas.getContext('2d');
+        renderSafeFrame(ctx, p.width, p.height, state);
+
+        // Update Live Spec Readout Bar
+        const topPx = Math.round(p.height * p.topPct);
+        const bottomPx = Math.round(p.height * p.bottomPct);
+        const rightPx = Math.round(p.width * p.rightPct);
+        const safeW = p.width - rightPx;
+        const safeH = p.height - topPx - bottomPx;
+        const subY = Math.round(p.height * p.subtitleLinePct);
+
+        els.specResVal.textContent = `${p.width} × ${p.height} px`;
+        els.specSafeBoxVal.textContent = `${safeW} × ${safeH} px`;
+        els.specVerticalVal.textContent = `${topPx} / ${bottomPx} px`;
+        els.specRightVal.textContent = `${rightPx} px (${Math.round(p.rightPct * 100)}%)`;
+        els.specCoordText.textContent = dict.specCoordFmt(safeW, topPx, p.height - bottomPx);
+        els.specSubtitleTip.textContent = dict.specSubtitleFmt(subY);
+
+        // Source dimension badge
+        if (state.sourceImage) {
+          const iw = state.sourceImage.naturalWidth || state.sourceImage.width;
+          const ih = state.sourceImage.naturalHeight || state.sourceImage.height;
+          els.imgDimBadge.textContent = `${iw} × ${ih}`;
+        }
+      }
+
+      function updateControlActiveStyles() {
+        // Language switcher buttons
+        document.querySelectorAll('.lang-btn').forEach((btn) => {
+          const active = btn.dataset.lang === state.lang;
+          btn.className = active
+            ? 'lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-indigo-600 text-white shadow-sm'
+            : 'lang-btn px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer text-slate-400 hover:text-white';
+        });
+
+        // Platform preset cards
+        document.querySelectorAll('.platform-card').forEach((card) => {
+          const active = card.dataset.platform === state.platform;
+          card.className = active
+            ? 'platform-card text-left p-3 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-2 bg-indigo-500/15 border-indigo-500 ring-1 ring-indigo-500/40 shadow-md shadow-indigo-500/10'
+            : 'platform-card text-left p-3 rounded-xl border transition-all cursor-pointer flex items-center justify-between gap-2 bg-[#0e1118] border-[#232938] hover:border-[#343e56] hover:bg-[#161b27]';
+        });
+
+        // Fit toggle buttons
+        document.querySelectorAll('.fit-btn').forEach((btn) => {
+          const active = btn.dataset.fit === state.fitMode;
+          btn.className = active
+            ? 'fit-btn py-2 px-3 rounded-lg text-xs font-semibold transition-all cursor-pointer bg-indigo-600 text-white shadow-sm'
+            : 'fit-btn py-2 px-3 rounded-lg text-xs font-semibold transition-all cursor-pointer text-slate-400 hover:text-slate-200';
+        });
+      }
+
+      /** Applies complete translation across all DOM elements */
+      function applyLanguage(lang) {
+        state.lang = lang;
+        const d = I18N[lang];
+
+        document.documentElement.lang = d.htmlLang;
+        document.title = d.pageTitle;
+
+        // Static UI strings
+        setText('headerTagline', d.headerTagline);
+        setText('privacyBadgeText', d.privacyBadge);
+        setText('uploadSectionTitle', d.uploadSectionTitle, true);
+        setText('dropZoneTitle', d.dropZoneTitle);
+        setText('dropZoneSub', d.dropZoneSub);
+        setText('sample1BtnText', d.sample1Btn);
+        setText('sample2BtnText', d.sample2Btn);
+        setText('platformSectionTitle', d.platformSectionTitle, true);
+        setText('fitModeLabel', d.fitModeLabel);
+        setText('overlaySectionTitle', d.overlaySectionTitle, true);
+        setText('toggleDangerTitle', d.toggleDangerTitle);
+        setText('toggleDangerSub', d.toggleDangerSub);
+        setText('toggleUiTitle', d.toggleUiTitle);
+        setText('toggleUiSub', d.toggleUiSub);
+        setText('toggleGuidesTitle', d.toggleGuidesTitle);
+        setText('toggleGuidesSub', d.toggleGuidesSub);
+        setText('opacityLabel', d.opacityLabel);
+        setText('exportBtnText', d.exportBtn);
+        setText('previewHeaderTitle', d.previewHeaderTitle);
+        setText('legendDanger', d.legendDanger);
+        setText('legendSafe', d.legendSafe);
+        setText('legendSubtitle', d.legendSubtitle);
+        setText('specResLabel', d.specResLabel);
+        setText('specSafeBoxLabel', d.specSafeBoxLabel);
+        setText('specVerticalLabel', d.specVerticalLabel);
+        setText('specRightLabel', d.specRightLabel);
+        setText('tableSectionTitle', d.tableSectionTitle);
+        setText('tableSectionSub', d.tableSectionSub);
+        setText('thPlatform', d.th.platform);
+        setText('thRatio', d.th.ratio);
+        setText('thResolution', d.th.resolution);
+        setText('thTop', d.th.top);
+        setText('thBottom', d.th.bottom);
+        setText('thRight', d.th.right);
+        setText('thSafeArea', d.th.safeArea);
+        setText('faqSectionTitle', d.faqSectionTitle);
+        setText('faqSectionSub', d.faqSectionSub);
+        setText('footerCopyright', d.footerCopyright);
+        setText('proPillText', d.proPill);
+        setText('modalTitle', d.modalTitle);
+        setText('modalPrice', d.modalPrice);
+        setText('modalNote', d.modalNote);
+        setText('btnCloseModalPrimary', d.modalClose);
+
+        // Platform names inside buttons
+        document.querySelector('.platform-name-douyin').textContent = d.platforms.douyin;
+        document.querySelector('.platform-name-tiktok').textContent = d.platforms.tiktok;
+        document.querySelector('.platform-name-reels').textContent = d.platforms.reels;
+        document.querySelector('.platform-name-xhs').textContent = d.platforms.xhs;
+
+        // Fit toggle button labels
+        document.querySelector('.fit-btn[data-fit="cover"]').textContent = d.fitCover;
+        document.querySelector('.fit-btn[data-fit="contain"]').textContent = d.fitContain;
+
+        // Re-generate procedural sample if active so embedded sample subtitles also switch language!
+        if (state.sourceType === 'sample1') {
+          state.sourceImage = generateSample1Canvas(lang);
+          els.currentSourceLabel.textContent = d.sample1Tag;
+        } else if (state.sourceType === 'sample2') {
+          state.sourceImage = generateSample2Canvas(lang);
+          els.currentSourceLabel.textContent = d.sample2Tag;
+        }
+
+        // Render Modal Features
+        const modalList = document.getElementById('modalFeatures');
+        modalList.innerHTML = d.modalFeatures
+          .map(
+            (feat) => `
+            <li class="flex items-start gap-2.5">
+              <svg class="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>${feat}</span>
+            </li>`
+          )
+          .join('');
+
+        renderSpecReferenceTable();
+        renderFaqAccordion();
+        updateControlActiveStyles();
+        updatePreviewAndSpecs();
+      }
+
+      /** Helper to set text inside an element or its trailing <span> */
+      function setText(id, text, nestedSpan = false) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (nestedSpan) {
+          const span = el.querySelector('span');
+          if (span) span.textContent = text;
+        } else {
+          el.textContent = text;
+        }
+      }
+
+      /** Populates the SEO Platform Safe Zone Reference Table */
+      function renderSpecReferenceTable() {
+        const d = I18N[state.lang];
+        const rows = Object.values(PLATFORMS).map((p) => {
+          const topPx = Math.round(p.height * p.topPct);
+          const bottomPx = Math.round(p.height * p.bottomPct);
+          const rightPx = Math.round(p.width * p.rightPct);
+          const safeW = p.width - rightPx;
+          const safeH = p.height - topPx - bottomPx;
+          const isCurrent = p.id === state.platform;
+
+          return `
+            <tr class="${isCurrent ? 'bg-indigo-500/[0.08]' : 'hover:bg-white/[0.02]'} transition-colors">
+              <td class="py-3 px-4 font-semibold text-white whitespace-nowrap">
+                <span class="inline-flex items-center gap-2">
+                  ${isCurrent ? '<span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>' : ''}
+                  ${d.platforms[p.id]}
+                </span>
+              </td>
+              <td class="py-3 px-4 font-mono text-slate-300">${p.aspectLabel}</td>
+              <td class="py-3 px-4 font-mono text-slate-300 whitespace-nowrap">${p.width} × ${p.height} px</td>
+              <td class="py-3 px-4 font-mono text-rose-300 whitespace-nowrap">${Math.round(p.topPct * 100)}% (${topPx}px)</td>
+              <td class="py-3 px-4 font-mono text-rose-300 whitespace-nowrap">${Math.round(p.bottomPct * 100)}% (${bottomPx}px)</td>
+              <td class="py-3 px-4 font-mono text-amber-300 whitespace-nowrap">${Math.round(p.rightPct * 100)}% (${rightPx}px)</td>
+              <td class="py-3 px-4 font-mono font-semibold text-emerald-400 whitespace-nowrap">${safeW} × ${safeH} px</td>
+            </tr>
+          `;
+        });
+        els.specTableBody.innerHTML = rows.join('');
+      }
+
+      /** Renders the interactive FAQ Accordion */
+      function renderFaqAccordion() {
+        const faqs = I18N[state.lang].faqs;
+        els.faqContainer.innerHTML = faqs
+          .map((item, idx) => {
+            const isOpen = state.openFaqIndex === idx;
+            return `
+              <div class="rounded-xl bg-[#0e1118] border ${isOpen ? 'border-indigo-500/40' : 'border-[#232938]'} overflow-hidden transition-colors">
+                <button type="button" data-faq-idx="${idx}" class="faq-toggle w-full flex items-center justify-between gap-4 p-4 text-left cursor-pointer hover:bg-white/[0.02] transition-colors">
+                  <span class="text-xs sm:text-sm font-semibold text-slate-100">${item.q}</span>
+                  <svg class="w-4 h-4 text-slate-400 shrink-0 transition-transform duration-200 ${isOpen ? 'rotate-180 text-indigo-400' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="${isOpen ? 'block' : 'hidden'} px-4 pb-4 pt-0 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-[#1d2332]/60">
+                  <p class="pt-3">${item.a}</p>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        // Bind accordion click handlers
+        els.faqContainer.querySelectorAll('.faq-toggle').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.faqIdx);
+            state.openFaqIndex = state.openFaqIndex === idx ? -1 : idx;
+            renderFaqAccordion();
+          });
+        });
+      }
+
+      /* ------------------------------------------------------------------
+         9. FILE UPLOAD, CLIPBOARD PASTE & HIGH-RES PNG EXPORT
+         ------------------------------------------------------------------ */
+      function handleImageFile(file) {
+        if (!file || !file.type.match(/^image\/(jpeg|png|webp)$/)) {
+          showToast(I18N[state.lang].toasts.invalidFile, true);
+          return;
+        }
+        try {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+              state.sourceImage = img;
+              state.sourceType = 'custom';
+              state.sourceFileName = file.name || 'image.png';
+              els.currentSourceLabel.textContent = state.sourceFileName;
+              updatePreviewAndSpecs();
+              showToast(I18N[state.lang].toasts.loadedFile(state.sourceFileName));
+            };
+            img.onerror = () => {
+              showToast(I18N[state.lang].toasts.invalidFile, true);
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        } catch (err) {
+          console.error(err);
+          showToast(I18N[state.lang].toasts.invalidFile, true);
+        }
+      }
+
+      /** Composites full-resolution PNG on offscreen canvas & triggers download */
+      function exportProofPng() {
+        try {
+          const p = PLATFORMS[state.platform];
+          const offscreen = document.createElement('canvas');
+          offscreen.width = p.width;
+          offscreen.height = p.height;
+          const ctx = offscreen.getContext('2d');
+
+          renderSafeFrame(ctx, p.width, p.height, state);
+
+          const dataUrl = offscreen.toDataURL('image/png');
+          const link = document.createElement('a');
+          const timestamp = new Date().toISOString().slice(0, 19).replace(/[-:T]/g, '');
+          link.download = `SafeFrame_${state.platform}_${p.width}x${p.height}_${timestamp}.png`;
+          link.href = dataUrl;
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+
+          showToast(I18N[state.lang].toasts.exported);
+        } catch (err) {
+          console.error('Export failed:', err);
+          showToast(I18N[state.lang].toasts.exportErr, true);
+        }
+      }
+
+      /* Non-blocking Toast Helper */
+      let toastTimer = null;
+      function showToast(message, isError = false) {
+        els.toastText.textContent = message;
+        els.toastIcon.className = isError
+          ? 'w-4 h-4 text-rose-400 shrink-0'
+          : 'w-4 h-4 text-emerald-400 shrink-0';
+        els.toast.classList.remove('opacity-0', 'translate-y-3');
+        els.toast.classList.add('opacity-100', 'translate-y-0');
+
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          els.toast.classList.add('opacity-0', 'translate-y-3');
+          els.toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2800);
+      }
+
+      /* ------------------------------------------------------------------
+         10. EVENT LISTENERS & INITIALIZATION
+         ------------------------------------------------------------------ */
+      function bindEvents() {
+        // Language switcher
+        document.querySelectorAll('.lang-btn').forEach((btn) => {
+          btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+        });
+
+        // Platform preset cards
+        document.querySelectorAll('.platform-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            state.platform = card.dataset.platform;
+            updateControlActiveStyles();
+            renderSpecReferenceTable();
+            updatePreviewAndSpecs();
+          });
+        });
+
+        // Fit toggle buttons
+        document.querySelectorAll('.fit-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.fitMode = btn.dataset.fit;
+            updateControlActiveStyles();
+            updatePreviewAndSpecs();
+          });
+        });
+
+        // Sample buttons
+        els.btnSample1.addEventListener('click', () => {
+          state.sourceType = 'sample1';
+          state.sourceImage = generateSample1Canvas(state.lang);
+          els.currentSourceLabel.textContent = I18N[state.lang].sample1Tag;
+          updatePreviewAndSpecs();
+          showToast(I18N[state.lang].toasts.loadedSample1);
+        });
+
+        els.btnSample2.addEventListener('click', () => {
+          state.sourceType = 'sample2';
+          state.sourceImage = generateSample2Canvas(state.lang);
+          els.currentSourceLabel.textContent = I18N[state.lang].sample2Tag;
+          updatePreviewAndSpecs();
+          showToast(I18N[state.lang].toasts.loadedSample2);
+        });
+
+        // Overlay toggles & Opacity slider
+        els.chkDanger.addEventListener('change', (e) => {
+          state.showDanger = e.target.checked;
+          updatePreviewAndSpecs();
+        });
+        els.chkUI.addEventListener('change', (e) => {
+          state.showUI = e.target.checked;
+          updatePreviewAndSpecs();
+        });
+        els.chkGuides.addEventListener('change', (e) => {
+          state.showGuides = e.target.checked;
+          updatePreviewAndSpecs();
+        });
+        els.opacitySlider.addEventListener('input', (e) => {
+          const val = Number(e.target.value);
+          state.opacity = val / 100;
+          els.opacityVal.textContent = `${val}%`;
+          updatePreviewAndSpecs();
+        });
+
+        // Export PNG button
+        els.btnExport.addEventListener('click', exportProofPng);
+
+        // Drop zone click, keyboard & drag-and-drop
+        els.dropZone.addEventListener('click', () => els.fileInput.click());
+        els.dropZone.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            els.fileInput.click();
+          }
+        });
+        els.fileInput.addEventListener('change', (e) => {
+          if (e.target.files && e.target.files[0]) {
+            handleImageFile(e.target.files[0]);
+            e.target.value = '';
+          }
+        });
+
+        ['dragenter', 'dragover'].forEach((evt) => {
+          els.dropZone.addEventListener(evt, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            els.dropZone.classList.add('border-indigo-500', 'bg-indigo-500/10');
+          });
+        });
+        ['dragleave', 'drop'].forEach((evt) => {
+          els.dropZone.addEventListener(evt, (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            els.dropZone.classList.remove('border-indigo-500', 'bg-indigo-500/10');
+          });
+        });
+        els.dropZone.addEventListener('drop', (e) => {
+          const file = e.dataTransfer?.files?.[0];
+          if (file) handleImageFile(file);
+        });
+
+        // Clipboard image paste support (Ctrl+V / Cmd+V)
+        window.addEventListener('paste', (e) => {
+          const items = e.clipboardData?.items;
+          if (!items) return;
+          for (const item of items) {
+            if (item.type.startsWith('image/')) {
+              const file = item.getAsFile();
+              if (file) handleImageFile(file);
+              break;
+            }
+          }
+        });
+
+        // Pro Monetization Demo Modal
+        const openModal = () => {
+          els.proModal.classList.remove('hidden');
+          els.proModal.classList.add('flex');
+        };
+        const closeModal = () => {
+          els.proModal.classList.add('hidden');
+          els.proModal.classList.remove('flex');
+        };
+        els.btnProModal.addEventListener('click', openModal);
+        els.btnCloseModal.addEventListener('click', closeModal);
+        els.btnCloseModalPrimary.addEventListener('click', closeModal);
+        els.proModal.addEventListener('click', (e) => {
+          if (e.target === els.proModal) closeModal();
+        });
+        window.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeModal();
+        });
+      }
+
+      // Bootstrap on DOM ready
+      window.addEventListener('DOMContentLoaded', () => {
+        bindEvents();
+        applyLanguage('zh');
+      });
+    })();
+  </script>
+</body>
+</html>
