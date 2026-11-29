@@ -3,29 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KlingCost — AI Video Credit &amp; Project Cost Calculator | aicreditcalc.com</title>
-  <meta name="description" content="Free AI video credit and project cost calculator. Estimate Kling AI credits, reroll waste, true USD cost per usable clip, and optimal monthly plan vs top-up packs.">
+  <title>AI Credit Calculator — Kling AI, Runway, Midjourney &amp; Hailuo Cost Planner | aicreditcalc.com</title>
+  <meta name="description" content="Free 4-in-1 AI video and image credit calculator. Estimate Kling AI, Runway Gen-3/Gen-4, Midjourney Fast GPU hours, and Hailuo AI (MiniMax) costs with reroll waste and optimal plan recommendations.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://aicreditcalc.com/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://aicreditcalc.com/">
-  <meta property="og:title" content="KlingCost — AI Video Credit &amp; Project Cost Calculator">
-  <meta property="og:description" content="Calculate real AI video generation costs including reroll waste, 31-day credit expiration alerts, and optimal subscription vs top-up combinations.">
+  <meta property="og:title" content="AI Credit Calculator — Kling, Runway, Midjourney &amp; Hailuo Cost Estimator">
+  <meta property="og:description" content="Calculate real AI video &amp; image generation costs across Kling AI, Runway, Midjourney, and Hailuo AI including reroll waste and monthly credit expiration alerts.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="KlingCost — AI Video Credit &amp; Project Cost Calculator">
-  <meta name="twitter:description" content="Plan your AI video credits accurately with reroll waste modeling and smart plan recommendations.">
+  <meta name="twitter:title" content="AI Credit Calculator — Kling, Runway, Midjourney &amp; Hailuo">
+  <meta name="twitter:description" content="Model AI reroll waste, true USD cost per usable clip, and cheapest subscription vs top-up combinations.">
 
   <!-- 后续申请广告联盟（Monetag / Adsterra / AdSense）后，把广告验证代码粘贴在这一行下面 -->
 
   <meta name="monetag" content="1184a25da7bd7742a0b41f490a7d1d90">
   <script>(function(s){s.dataset.zone='12379045',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "WebApplication",
-        "name": "KlingCost AI Video Credit Calculator",
+        "name": "AI Credit Calculator (Kling, Runway, Midjourney, Hailuo)",
         "url": "https://aicreditcalc.com/",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Web Browser",
@@ -34,25 +35,33 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Interactive AI video credit and project budget planner with reroll multiplier modeling and 31-day expiration warnings."
+        "description": "Free 4-in-1 AI video and image credit budget calculator covering Kling AI, Runway Gen-3/Gen-4, Midjourney Fast GPU minutes, and Hailuo AI (MiniMax)."
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Do monthly AI video subscription credits roll over?",
+            "name": "Do monthly AI video credits on Kling, Runway, or Hailuo roll over?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Standard monthly subscription credits expire after 31 days and do not roll over, whereas separately purchased Top-Up credit packs generally remain valid longer."
+              "text": "Monthly subscription credits on Kling AI (31 days), Runway, and Hailuo AI generally expire at the end of each billing cycle and do not roll over, whereas separately purchased Top-Up credit packs remain valid longer."
             }
           },
           {
             "@type": "Question",
-            "name": "How should I budget for AI video rerolls?",
+            "name": "How much does a 60-second AI video cost across Kling, Runway, and Hailuo?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Most creators need 2x to 3x generations per usable shot due to motion artifacts or prompt adjustments. Setting a 2.5x reroll multiplier gives a realistic budget."
+              "text": "Factoring in a realistic 2.5x reroll multiplier for 18 usable shots, a 60-second 1080p project typically costs $15 to $35 in credits depending on whether you use Kling Pro, Runway Gen-3/Gen-4 Turbo, or Hailuo AI."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do Midjourney Fast GPU hours translate to image generations?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One standard 4-image Midjourney grid takes roughly 1 Fast GPU minute, meaning the $10 Basic plan (200 Fast mins) yields around 200 grids before rerolls."
             }
           }
         ]
@@ -87,13 +96,13 @@
     .container { max-width: 1080px; margin: 0 auto; }
     header {
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 16px; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 24px;
+      gap: 16px; padding-bottom: 18px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
     }
     .brand { display: flex; align-items: center; gap: 12px; }
     .logo {
-      width: 40px; height: 40px; border-radius: 10px;
+      width: 42px; height: 42px; border-radius: 11px;
       background: linear-gradient(135deg, #f59e0b, #d97706);
-      color: #0b0f19; font-weight: 800; font-size: 20px;
+      color: #0b0f19; font-weight: 800; font-size: 18px;
       display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .brand h1 { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
@@ -104,12 +113,32 @@
       border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.15s;
     }
     .lang-btn.active { background: var(--gold); color: #0b0f19; }
-    .mode-tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+
+    /* 4-in-1 Tool Switcher */
+    .tool-nav {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px;
+    }
+    @media (max-width: 720px) { .tool-nav { grid-template-columns: repeat(2, 1fr); } }
+    .tool-btn {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 12px 14px; border-radius: 12px; text-align: left; cursor: pointer; transition: 0.15s;
+    }
+    .tool-btn:hover { border-color: var(--gold); }
+    .tool-btn.active {
+      border-color: var(--gold);
+      background: linear-gradient(135deg, rgba(245,158,11,0.18), rgba(245,158,11,0.05));
+    }
+    .tool-btn .t-name { font-size: 15px; font-weight: 700; display: block; }
+    .tool-btn.active .t-name { color: var(--gold); }
+    .tool-btn .t-tag { font-size: 11px; color: var(--muted); display: block; margin-top: 2px; }
+
+    .mode-tabs { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
     .tab-btn {
       background: var(--surface); border: 1px solid var(--border); color: var(--text);
-      padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer;
+      padding: 9px 15px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer;
     }
     .tab-btn.active { border-color: var(--gold); background: var(--gold-soft); color: var(--gold); }
+
     .grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; align-items: start; }
     @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
     .card {
@@ -165,8 +194,10 @@
       padding: 10px 14px; border-radius: 9px; font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.15s;
     }
     .copy-btn:hover { border-color: var(--gold); color: var(--gold); }
-    .info-section { margin-top: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+    .info-section { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
     @media (max-width: 820px) { .info-section { grid-template-columns: 1fr; } }
+    .full-card { margin-top: 20px; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
     th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--border); }
     th { color: var(--muted); font-weight: 600; }
@@ -203,10 +234,10 @@
 <div class="container">
   <header>
     <div class="brand">
-      <div class="logo">K</div>
+      <div class="logo">AI</div>
       <div>
-        <h1 id="t-title">KlingCost — AI Video Credit Calculator</h1>
-        <p id="t-subtitle">Plan credits, reroll waste &amp; true USD cost per usable clip</p>
+        <h1 id="t-title">AI Credit &amp; Project Cost Calculator</h1>
+        <p id="t-subtitle">Compare Kling AI, Runway, Midjourney &amp; Hailuo credits, reroll waste &amp; true USD cost</p>
       </div>
     </div>
     <div class="lang-bar">
@@ -216,6 +247,25 @@
       <button class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
     </div>
   </header>
+
+  <nav class="tool-nav" aria-label="AI Platform Selector">
+    <button class="tool-btn active" data-tool="kling" onclick="setTool('kling')">
+      <span class="t-name">Kling AI</span>
+      <span class="t-tag" id="tag-kling">Video &amp; Image Credits</span>
+    </button>
+    <button class="tool-btn" data-tool="runway" onclick="setTool('runway')">
+      <span class="t-name">Runway Gen-3 / 4</span>
+      <span class="t-tag" id="tag-runway">Turbo &amp; Cinema Credits</span>
+    </button>
+    <button class="tool-btn" data-tool="midjourney" onclick="setTool('midjourney')">
+      <span class="t-name">Midjourney</span>
+      <span class="t-tag" id="tag-mj">Fast GPU Hours / Mins</span>
+    </button>
+    <button class="tool-btn" data-tool="hailuo" onclick="setTool('hailuo')">
+      <span class="t-name">Hailuo AI (MiniMax)</span>
+      <span class="t-tag" id="tag-hailuo">6s Video &amp; Director Mode</span>
+    </button>
+  </nav>
 
   <div class="mode-tabs">
     <button class="tab-btn active" id="tab-quick" onclick="setMode('quick')">Quick Estimate</button>
@@ -229,30 +279,18 @@
       <div id="project-presets" style="display:none;">
         <div class="field">
           <label id="t-preset-lbl">Project Template</label>
-          <div class="presets">
-            <button class="preset-chip" id="p-film" onclick="applyPreset(18, 2.5, 35)">60s AI Short Film (18 shots)</button>
-            <button class="preset-chip" id="p-ad" onclick="applyPreset(6, 3.0, 50)">15s Commercial Ad (6 hero shots)</button>
-            <button class="preset-chip" id="p-social" onclick="applyPreset(25, 2.0, 10)">Weekly Social Shorts (25 clips)</button>
-          </div>
+          <div class="presets" id="presetsContainer"></div>
         </div>
       </div>
 
       <div class="field">
-        <label id="t-model-lbl">Generation Mode (Base 5s / Single Unit)</label>
-        <select id="modelSelect" onchange="syncBaseRate()">
-          <option value="10">Standard 720p Video (10 credits / 5s)</option>
-          <option value="35" selected>Professional 1080p Video (35 credits / 5s)</option>
-          <option value="50">Cinema High-Motion / 3.0 Pro (50 credits / 5s)</option>
-          <option value="2">AI Image 4.0 Generation (2 credits / image)</option>
-        </select>
+        <label id="t-model-lbl">Generation Mode (Base Rate)</label>
+        <select id="modelSelect" onchange="syncBaseRate()"></select>
       </div>
 
       <div class="field" id="duration-field">
         <label id="t-dur-lbl">Clip Duration</label>
-        <select id="durationSelect" onchange="calc()">
-          <option value="1">5 Seconds (1x base credits)</option>
-          <option value="2">10 Seconds (2x base credits)</option>
-        </select>
+        <select id="durationSelect" onchange="calc()"></select>
       </div>
 
       <div class="field" id="addons-field">
@@ -274,8 +312,8 @@
       </div>
 
       <div class="field" style="margin-bottom:0;">
-        <label id="t-custom-lbl">Custom Base Credits Override (Optional)</label>
-        <input type="number" id="customRate" min="1" max="500" placeholder="Auto from selected mode" oninput="calc()">
+        <label id="t-custom-lbl">Custom Base Rate Override (Optional)</label>
+        <input type="number" id="customRate" min="0.1" max="500" step="0.1" placeholder="Auto from selected mode" oninput="calc()">
       </div>
     </div>
 
@@ -292,8 +330,8 @@
         <div class="bar-waste" id="barWaste" style="width:60%;"></div>
       </div>
       <div class="bar-legend">
-        <span id="legUsable">Usable: 420 cr (40%)</span>
-        <span id="legWaste">Reroll Waste: 630 cr (60%)</span>
+        <span id="legUsable">Usable: 420 (40%)</span>
+        <span id="legWaste">Reroll Waste: 630 (60%)</span>
       </div>
 
       <div class="metrics-row">
@@ -302,14 +340,14 @@
           <div class="v" id="estUsd">$14.00</div>
         </div>
         <div class="mini-box">
-          <div class="k" id="t-cost-clip">True Cost / Usable Clip</div>
+          <div class="k" id="t-cost-clip">True Cost / Usable Unit</div>
           <div class="v" id="costPerClip">$1.17</div>
         </div>
       </div>
 
       <div class="plan-box">
-        <h4 id="recPlanTitle">Recommended: Standard ($8.80) + Top-Up ($10)</h4>
-        <p id="recPlanDesc">Covers 1,320 credits for $18.80 total.</p>
+        <h4 id="recPlanTitle">Recommended Plan</h4>
+        <p id="recPlanDesc">Plan summary...</p>
       </div>
 
       <div class="warn-box" id="expiryWarn"></div>
@@ -323,15 +361,9 @@
       <div class="card-title"><span id="t-ref-title">Reference Tier Rates (USD)</span></div>
       <table>
         <thead>
-          <tr><th id="th-tier">Tier / Pack</th><th id="th-cr">Credits</th><th id="th-price">Approx. USD</th><th id="th-valid">Validity</th></tr>
+          <tr><th id="th-tier">Tier / Pack</th><th id="th-cr">Allowance</th><th id="th-price">Approx. USD</th><th id="th-valid">Validity</th></tr>
         </thead>
-        <tbody>
-          <tr><td>Standard Monthly</td><td>660</td><td>$8.80 – $10.00</td><td>31 Days</td></tr>
-          <tr><td>Pro Monthly</td><td>3,000</td><td>$32.56 – $37.00</td><td>31 Days</td></tr>
-          <tr><td>Premier Monthly</td><td>8,000</td><td>$80.96 – $92.00</td><td>31 Days</td></tr>
-          <tr><td>Top-Up Pack S</td><td>660</td><td>$10.00</td><td>Non-expiring</td></tr>
-          <tr><td>Top-Up Pack M</td><td>3,300</td><td>$45.00</td><td>Non-expiring</td></tr>
-        </tbody>
+        <tbody id="tierTableBody"></tbody>
       </table>
     </div>
 
@@ -339,24 +371,45 @@
       <div class="card-title"><span id="t-faq-title">Creator Cost-Saving FAQ</span></div>
       <div class="faq-item">
         <strong id="fq1">Why include a 2.5x reroll multiplier?</strong>
-        <span id="fa1">AI video motion can be unpredictable. Budgeting 2–3 attempts per keeper prevents running out of credits mid-project.</span>
+        <span id="fa1">AI video motion and image prompts rarely hit perfection on try #1. Budgeting 2–3 attempts per keeper prevents running out of Kling, Runway, or Hailuo credits mid-project.</span>
       </div>
       <div class="faq-item">
-        <strong id="fq2">How do I avoid losing unused credits?</strong>
-        <span id="fa2">Monthly plan credits reset after 31 days. Pick a lower monthly tier and bridge occasional spikes with non-expiring Top-Up packs.</span>
+        <strong id="fq2">Do monthly Kling, Runway &amp; Hailuo credits expire?</strong>
+        <span id="fa2">Yes. Monthly plan credits reset every billing cycle (30–31 days). Combine a lower monthly tier with non-expiring Top-Up packs to save $10–$20 per project.</span>
       </div>
       <div class="faq-item" style="margin-bottom:0;">
-        <strong id="fq3">Are all prices listed in US Dollars?</strong>
-        <span id="fa3">Yes. Global web subscriptions and credit packs are billed in USD; promotional discounts may vary slightly by billing cycle.</span>
+        <strong id="fq3">How is Midjourney Fast GPU time calculated?</strong>
+        <span id="fa3">Each standard 4-image Midjourney grid consumes roughly 1 Fast GPU minute (~60 grids per Fast hour). Standard plans ($30/mo) also include Unlimited Relax mode for bulk drafts.</span>
       </div>
     </div>
   </div>
 
+  <div class="card full-card">
+    <div class="card-title"><span id="t-compare-title">Quick 4-Platform Comparison (60s AI Short Film / 18 Shots @ 2.5x Rerolls)</span></div>
+    <table>
+      <thead>
+        <tr>
+          <th>Platform</th>
+          <th>Billing Unit</th>
+          <th>Entry Plan</th>
+          <th>Typical 5s–6s Cost</th>
+          <th>Best Cost-Saving Strategy</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Kling AI</strong></td><td>Credits</td><td>$8.80 / 660 cr</td><td>10–50 credits</td><td>Standard Monthly + Non-expiring Top-Up Packs</td></tr>
+        <tr><td><strong>Runway Gen-3 / 4</strong></td><td>Credits (per sec)</td><td>$15.00 / 625 cr</td><td>25–50 credits</td><td>Draft in Turbo (5 cr/s), upgrade to Unlimited for heavy months</td></tr>
+        <tr><td><strong>Midjourney</strong></td><td>Fast GPU Mins</td><td>$10.00 / 200 mins</td><td>~1.0 min / 4-grid</td><td>Use Relax Mode on $30 Standard plan for bulk concept testing</td></tr>
+        <tr><td><strong>Hailuo AI (MiniMax)</strong></td><td>Credits</td><td>$14.99 / 1,000 cr</td><td>30–80 credits</td><td>Standard + Top-Up packs for spikes; Unlimited for daily creators</td></tr>
+      </tbody>
+    </table>
+  </div>
+
   <footer>
     <div class="disclaimer-banner" id="t-disclaimer">
-      Independent community utility hosted at aicreditcalc.com. Not affiliated with, endorsed by, or sponsored by Kuaishou or Kling AI. All product names and trademarks belong to their respective owners.
+      Independent community utility hosted at <strong>aicreditcalc.com</strong>. Not affiliated with, endorsed by, or sponsored by Kuaishou (Kling AI), Runway AI, Midjourney Inc., or MiniMax (Hailuo AI). All trademarks belong to their respective owners.
     </div>
-    <div>&copy; 2026 aicreditcalc.com — Free AI Video Cost &amp; Credit Estimator</div>
+    <div>&copy; 2026 aicreditcalc.com — Free AI Video &amp; Image Cost Calculator</div>
     <div class="footer-links">
       <button onclick="openModal('privacy')">Privacy Policy</button>
       <button onclick="openModal('terms')">Terms &amp; Disclaimer</button>
@@ -374,173 +427,401 @@
 
 <script>
   let currentLang = 'en';
+  let currentTool = 'kling';
+
+  const tools = {
+    kling: {
+      name: "Kling AI",
+      unitKey: "crUnit",
+      baseUsdPerUnit: 8.80 / 660,
+      hasDuration: true,
+      hasAddons: true,
+      addon1Cost: 10,
+      addon2Cost: 5,
+      durations: [
+        { val: 1, label: "5 Seconds (1x base)" },
+        { val: 2, label: "10 Seconds (2x base)" }
+      ],
+      models: [
+        { val: 10, label: "Standard 720p Video (10 cr / 5s)", isImg: false },
+        { val: 35, label: "Professional 1080p Video (35 cr / 5s)", isImg: false, def: true },
+        { val: 50, label: "Cinema / 3.0 Pro High-Motion (50 cr / 5s)", isImg: false },
+        { val: 2, label: "AI Image 4.0 Generation (2 cr / img)", isImg: true }
+      ],
+      presets: [
+        { label: { en: "60s Short Film (18 shots)", zh: "60秒短片 (18镜头)", ja: "60秒短編 (18カット)", es: "Corto 60s (18 tomas)" }, shots: 18, reroll: 2.5, model: 35 },
+        { label: { en: "15s Ad (6 hero shots)", zh: "15秒广告 (6精修)", ja: "15秒CM (6カット)", es: "Anuncio 15s (6 tomas)" }, shots: 6, reroll: 3.0, model: 50 },
+        { label: { en: "Weekly Shorts (25 clips)", zh: "短视频周更 (25条)", ja: "SNS週次 (25本)", es: "Shorts Semanales (25)" }, shots: 25, reroll: 2.0, model: 10 }
+      ],
+      plans: [
+        { name: "Standard Monthly ($8.80)", cap: 660, cost: 8.80, monthlyCap: 660 },
+        { name: "Standard ($8.80) + 1 Top-Up ($10)", cap: 1320, cost: 18.80, monthlyCap: 660 },
+        { name: "Standard ($8.80) + 2 Top-Ups ($20)", cap: 1980, cost: 28.80, monthlyCap: 660 },
+        { name: "Pro Monthly ($32.56)", cap: 3000, cost: 32.56, monthlyCap: 3000 },
+        { name: "Pro ($32.56) + 1 Top-Up ($10)", cap: 3660, cost: 42.56, monthlyCap: 3000 },
+        { name: "Pro ($32.56) + 3,300 Top-Up ($45)", cap: 6300, cost: 77.56, monthlyCap: 3000 },
+        { name: "Premier Monthly ($80.96)", cap: 8000, cost: 80.96, monthlyCap: 8000 }
+      ],
+      overflowPack: { size: 3300, cost: 45, label: "3,300 Top-Up" },
+      tiersTable: [
+        ["Standard Monthly", "660 cr", "$8.80 – $10.00", "31 Days"],
+        ["Pro Monthly", "3,000 cr", "$32.56 – $37.00", "31 Days"],
+        ["Premier Monthly", "8,000 cr", "$80.96 – $92.00", "31 Days"],
+        ["Top-Up Pack S", "660 cr", "$10.00", "Non-expiring"],
+        ["Top-Up Pack M", "3,300 cr", "$45.00", "Non-expiring"]
+      ]
+    },
+    runway: {
+      name: "Runway Gen-3 / Gen-4",
+      unitKey: "crUnit",
+      baseUsdPerUnit: 15.00 / 625,
+      hasDuration: true,
+      hasAddons: false,
+      addon1Cost: 0,
+      addon2Cost: 0,
+      durations: [
+        { val: 1, label: "5 Seconds (1x base)" },
+        { val: 2, label: "10 Seconds (2x base)" }
+      ],
+      models: [
+        { val: 25, label: "Gen-3 / Gen-4 Turbo (5 cr/s = 25 cr / 5s)", isImg: false, def: true },
+        { val: 50, label: "Gen-3 Alpha / Gen-4 Standard (10 cr/s = 50 cr / 5s)", isImg: false },
+        { val: 25, label: "Act-One Character Performance (25 cr / 5s)", isImg: false },
+        { val: 10, label: "Frames Reference Image (10 cr / img)", isImg: true }
+      ],
+      presets: [
+        { label: { en: "60s Film Turbo (18 shots)", zh: "60秒短片 Turbo (18镜头)", ja: "60秒 Turbo (18カット)", es: "Corto Turbo (18 tomas)" }, shots: 18, reroll: 2.5, model: 25 },
+        { label: { en: "30s Cinema Reel (8 shots)", zh: "30秒电影质感 (8镜头)", ja: "30秒シネマ (8カット)", es: "Reel Cine (8 tomas)" }, shots: 8, reroll: 3.0, model: 50 },
+        { label: { en: "Social Clips (20 shots)", zh: "社媒短视频 (20条)", ja: "SNS素材 (20本)", es: "Clips Sociales (20)" }, shots: 20, reroll: 2.0, model: 25 }
+      ],
+      plans: [
+        { name: "Standard Monthly ($15)", cap: 625, cost: 15.00, monthlyCap: 625 },
+        { name: "Standard ($15) + 1,000 Top-Up ($10)", cap: 1625, cost: 25.00, monthlyCap: 625 },
+        { name: "Pro Monthly ($35)", cap: 2250, cost: 35.00, monthlyCap: 2250 },
+        { name: "Pro ($35) + 1,000 Top-Up ($10)", cap: 3250, cost: 45.00, monthlyCap: 2250 },
+        { name: "Pro ($35) + 2,000 Top-Up ($20)", cap: 4250, cost: 55.00, monthlyCap: 2250 },
+        { name: "Unlimited Monthly ($95, Relaxed Gen)", cap: 99999, cost: 95.00, monthlyCap: 2250 }
+      ],
+      overflowPack: { size: 1000, cost: 10, label: "1,000 Credit Pack" },
+      tiersTable: [
+        ["Standard Monthly", "625 cr", "$15.00 / mo", "Monthly Reset"],
+        ["Pro Monthly", "2,250 cr", "$35.00 / mo", "Monthly Reset"],
+        ["Unlimited Monthly", "2,250 fast + Unlim. Relax", "$95.00 / mo", "Monthly Reset"],
+        ["Extra Credit Pack", "1,000 cr", "$10.00", "Non-expiring"]
+      ]
+    },
+    midjourney: {
+      name: "Midjourney",
+      unitKey: "minUnit",
+      baseUsdPerUnit: 10.00 / 200,
+      hasDuration: false,
+      hasAddons: false,
+      addon1Cost: 0,
+      addon2Cost: 0,
+      durations: [{ val: 1, label: "Single Generation" }],
+      models: [
+        { val: 1.0, label: "Standard 4-Image Grid (~1.0 Fast min)", isImg: true, def: true },
+        { val: 0.5, label: "Upscale / Subtle Variation (~0.5 Fast min)", isImg: true },
+        { val: 2.0, label: "Turbo Mode 4-Image Grid (~2.0 Fast mins)", isImg: true },
+        { val: 4.0, label: "High-Res Batch / Video Clip (~4.0 Fast mins)", isImg: true }
+      ],
+      presets: [
+        { label: { en: "Storyboard Pack (40 keepers)", zh: "分镜图库 (40张成图)", ja: "絵コンテ (40枚)", es: "Storyboard (40 imgs)" }, shots: 40, reroll: 3.0, model: 1.0 },
+        { label: { en: "Character Sheet (15 keepers)", zh: "角色设定集 (15张)", ja: "キャラ設定 (15枚)", es: "Personajes (15 imgs)" }, shots: 15, reroll: 2.5, model: 1.0 },
+        { label: { en: "Turbo Client Rush (50 grids)", zh: "极速商单赶稿 (50组)", ja: "Turbo案件 (50組)", es: "Entrega Turbo (50)" }, shots: 50, reroll: 2.0, model: 2.0 }
+      ],
+      plans: [
+        { name: "Basic Plan ($10 / 200 Fast mins)", cap: 200, cost: 10.00, monthlyCap: 200 },
+        { name: "Basic ($10) + 1 Extra GPU Hr ($4)", cap: 260, cost: 14.00, monthlyCap: 200 },
+        { name: "Standard Plan ($30 / 900 mins + Unlim. Relax)", cap: 900, cost: 30.00, monthlyCap: 900 },
+        { name: "Pro Plan ($60 / 1,800 mins + Stealth)", cap: 1800, cost: 60.00, monthlyCap: 1800 },
+        { name: "Mega Plan ($120 / 3,600 mins)", cap: 3600, cost: 120.00, monthlyCap: 3600 }
+      ],
+      overflowPack: { size: 60, cost: 4, label: "1 Fast GPU Hour" },
+      tiersTable: [
+        ["Basic Plan", "3.3 hrs (200 mins)", "$10.00 / mo", "Monthly Reset"],
+        ["Standard Plan", "15 hrs (900 mins) + Relax", "$30.00 / mo", "Monthly Reset"],
+        ["Pro Plan", "30 hrs (1,800 mins) + Stealth", "$60.00 / mo", "Monthly Reset"],
+        ["Mega Plan", "60 hrs (3,600 mins)", "$120.00 / mo", "Monthly Reset"],
+        ["Extra Fast GPU", "+1 hr (60 mins)", "$4.00", "As Purchased"]
+      ]
+    },
+    hailuo: {
+      name: "Hailuo AI (MiniMax)",
+      unitKey: "crUnit",
+      baseUsdPerUnit: 14.99 / 1000,
+      hasDuration: true,
+      hasAddons: false,
+      addon1Cost: 0,
+      addon2Cost: 0,
+      durations: [
+        { val: 1, label: "6 Seconds (1x base)" },
+        { val: 1.7, label: "10 Seconds (~1.7x base)" }
+      ],
+      models: [
+        { val: 30, label: "Standard 720p Video (30 cr / 6s)", isImg: false, def: true },
+        { val: 50, label: "Pro 1080p / Subject Ref (50 cr / 6s)", isImg: false },
+        { val: 80, label: "Director Camera Control (80 cr / 6s)", isImg: false },
+        { val: 5, label: "AI Image Generation (5 cr / img)", isImg: true }
+      ],
+      presets: [
+        { label: { en: "60s Viral Short (12 shots)", zh: "60秒爆款短片 (12镜头)", ja: "60秒ショート (12カット)", es: "Corto 60s (12 tomas)" }, shots: 12, reroll: 2.5, model: 30 },
+        { label: { en: "Consistent Character (15 shots)", zh: "人物一致性短剧 (15镜头)", ja: "キャラ固定 (15カット)", es: "Personaje Fijo (15)" }, shots: 15, reroll: 2.5, model: 50 },
+        { label: { en: "Daily Creator Batch (40 clips)", zh: "日更批量出片 (40条)", ja: "毎日投稿 (40本)", es: "Lote Diario (40)" }, shots: 40, reroll: 2.0, model: 30 }
+      ],
+      plans: [
+        { name: "Standard Monthly ($14.99 / 1,000 cr)", cap: 1000, cost: 14.99, monthlyCap: 1000 },
+        { name: "Standard ($14.99) + 1,000 Top-Up ($10)", cap: 2000, cost: 24.99, monthlyCap: 1000 },
+        { name: "Standard ($14.99) + 2,000 Top-Up ($20)", cap: 3000, cost: 34.99, monthlyCap: 1000 },
+        { name: "Standard ($14.99) + 4,500 Top-Up ($40)", cap: 5500, cost: 54.99, monthlyCap: 1000 },
+        { name: "Unlimited Monthly ($94.99)", cap: 99999, cost: 94.99, monthlyCap: 4500 }
+      ],
+      overflowPack: { size: 4500, cost: 40, label: "4,500 Top-Up" },
+      tiersTable: [
+        ["Standard Monthly", "1,000 cr", "$14.99 / mo", "Monthly Reset"],
+        ["Unlimited Monthly", "Unlimited Queue + 4,500 fast", "$94.99 / mo", "Monthly Reset"],
+        ["Top-Up Pack S", "1,000 cr", "$10.00", "Valid 90+ Days"],
+        ["Top-Up Pack L", "4,500 cr", "$40.00", "Valid 90+ Days"]
+      ]
+    }
+  };
 
   const i18n = {
     en: {
-      title: "KlingCost — AI Video Credit Calculator",
-      subtitle: "Plan credits, reroll waste & true USD cost per usable clip",
+      title: "AI Credit & Project Cost Calculator",
+      subtitle: "Compare Kling AI, Runway, Midjourney & Hailuo credits, reroll waste & true USD cost",
       quick: "Quick Estimate",
       project: "Full Project Planner",
       config: "Generation Settings",
       presetLbl: "Project Template",
-      pFilm: "60s AI Short Film (18 shots)",
-      pAd: "15s Commercial Ad (6 hero shots)",
-      pSocial: "Weekly Social Shorts (25 clips)",
-      modelLbl: "Generation Mode (Base 5s / Single Unit)",
+      modelLbl: "Generation Mode (Base Rate)",
       durLbl: "Clip Duration",
       addonLbl: "Optional Controls",
       frames: "Start/End Frame (+10 cr)",
       audio: "Lip-Sync / SFX (+5 cr)",
       shotsLbl: "Target Usable Clips / Images",
       rerollLbl: "Reroll Multiplier (Gacha Waste Factor)",
-      customLbl: "Custom Base Credits Override (Optional)",
+      customLbl: "Custom Base Rate Override (Optional)",
       summary: "Budget & Plan Breakdown",
       crUnit: "credits",
+      minUnit: "Fast mins",
       estUsd: "Estimated Spend (USD)",
-      costClip: "True Cost / Usable Clip",
+      costClip: "True Cost / Usable Unit",
       copyBtn: "Copy Budget Summary",
       copied: "Copied to clipboard!",
       refTitle: "Reference Tier Rates (USD)",
-      thTier: "Tier / Pack", thCr: "Credits", thPrice: "Approx. USD", thValid: "Validity",
+      thTier: "Tier / Pack", thCr: "Allowance", thPrice: "Approx. USD", thValid: "Validity",
       faqTitle: "Creator Cost-Saving FAQ",
+      compareTitle: "Quick 4-Platform Comparison (60s AI Short Film / 18 Shots @ 2.5x Rerolls)",
       fq1: "Why include a 2.5x reroll multiplier?",
-      fa1: "AI video motion can be unpredictable. Budgeting 2–3 attempts per keeper prevents running out of credits mid-project.",
-      fq2: "How do I avoid losing unused credits?",
-      fa2: "Monthly plan credits reset after 31 days. Pick a lower monthly tier and bridge occasional spikes with non-expiring Top-Up packs.",
-      fq3: "Are all prices listed in US Dollars?",
-      fa3: "Yes. Global web subscriptions and credit packs are billed in USD; promotional discounts may vary slightly by billing cycle.",
-      disclaimer: "Independent community utility hosted at aicreditcalc.com. Not affiliated with, endorsed by, or sponsored by Kuaishou or Kling AI. All product names and trademarks belong to their respective owners.",
+      fa1: "AI video motion and image prompts rarely hit perfection on try #1. Budgeting 2–3 attempts per keeper prevents running out of Kling, Runway, or Hailuo credits mid-project.",
+      fq2: "Do monthly Kling, Runway & Hailuo credits expire?",
+      fa2: "Yes. Monthly plan credits reset every billing cycle (30–31 days). Combine a lower monthly tier with non-expiring Top-Up packs to save $10–$20 per project.",
+      fq3: "How is Midjourney Fast GPU time calculated?",
+      fa3: "Each standard 4-image Midjourney grid consumes roughly 1 Fast GPU minute (~60 grids per Fast hour). Standard plans ($30/mo) also include Unlimited Relax mode for bulk drafts.",
+      disclaimer: "Independent community utility hosted at aicreditcalc.com. Not affiliated with, endorsed by, or sponsored by Kuaishou (Kling AI), Runway AI, Midjourney Inc., or MiniMax (Hailuo AI).",
       gensFmt: (t, u, w) => `${t} total generations (${u} usable + ${w} rerolls)`,
-      usableFmt: (c, p) => `Usable: ${c} cr (${p}%)`,
-      wasteFmt: (c, p) => `Reroll Waste: ${c} cr (${p}%)`,
+      usableFmt: (c, p) => `Usable: ${c} (${p}%)`,
+      wasteFmt: (c, p) => `Reroll Waste: ${c} (${p}%)`,
       recTitle: (n) => `Recommended: ${n}`,
-      recDesc: (c, usd, buf) => `Covers ${c} credits for $${usd} total (${buf} buffer credits remaining).`,
-      warnFmt: (u) => `31-Day Expiration Alert: ~${u} monthly credits will go unused and expire after 31 days if you don't run extra projects.`
+      recDesc: (c, usd, buf) => `Covers ${c} total for $${usd} (${buf} buffer remaining).`,
+      recUnlim: (usd) => `Unlimited queue mode recommended for heavy volume ($${usd}/mo total).`,
+      warnFmt: (u) => `Monthly Reset Alert: ~${u} monthly units will go unused and expire at cycle end if you don't run extra projects.`
     },
     zh: {
-      title: "KlingCost — AI 视频积分与项目成本计算器",
-      subtitle: "精准测算可灵积分消耗、抽卡废片率与单条成片真实美元成本",
+      title: "四合一 AI 积分与项目成本计算器",
+      subtitle: "一站测算可灵 Kling、Runway、Midjourney、海螺 Hailuo 积分消耗与真实美元成本",
       quick: "快速估算",
-      project: "完整短片项目规划",
+      project: "完整项目规划",
       config: "生成参数设置",
       presetLbl: "一键项目模板",
-      pFilm: "60秒 AI 短片（18 镜头）",
-      pAd: "15秒 商业广告（6 精修镜头）",
-      pSocial: "短视频周更（25 条素材）",
-      modelLbl: "生成模式（5秒基础单价）",
+      modelLbl: "生成模式（基础单价）",
       durLbl: "单条视频时长",
       addonLbl: "附加控制选项",
       frames: "首尾帧控制 (+10 积分)",
       audio: "口型/音效生成 (+5 积分)",
-      shotsLbl: "目标可用成片镜头数",
+      shotsLbl: "目标可用成片 / 成品图数量",
       rerollLbl: "抽卡废片倍率（试错损耗）",
-      customLbl: "自定义单次基础扣分（防规则微调）",
-      summary: "积分与省钱方案分析",
+      customLbl: "自定义单次基础扣分（防官方调价）",
+      summary: "预算与省钱套餐方案",
       crUnit: "积分",
+      minUnit: "快速GPU分钟",
       estUsd: "预计折合花费 (USD)",
-      costClip: "单条可用成片成本",
+      costClip: "单条可用成品成本",
       copyBtn: "一键复制预算清单",
       copied: "已复制到剪贴板！",
-      refTitle: "国际版参考档位价目表 (美元)",
-      thTier: "套餐 / 加油包", thCr: "积分额度", thPrice: "参考价格 (USD)", thValid: "有效期",
+      refTitle: "当前平台参考价目表 (美元)",
+      thTier: "套餐 / 加油包", thCr: "包含额度", thPrice: "参考价格 (USD)", thValid: "有效期",
       faqTitle: "创作者防坑与省钱问答",
-      fq1: "为什么要把抽卡废片率算进预算？",
-      fa1: "AI 视频动作存在随机性，通常需要生成 2～3 次才能挑出 1 条可用镜头，提前预留 2.5 倍预算可避免做到一半断粮。",
-      fq2: "怎么避免月度积分 31 天到期白白清零？",
-      fa2: "月费套餐积分满 31 天清零不结转。建议买低一档月费，偶尔爆肝出片时叠加长期有效的加油包（Top-Up）最划算。",
-      fq3: "为什么页面价格全用美元？",
-      fa3: "海外国际版订阅与积分包统一按美元（USD）计费，实际结账金额可能随官方限时促销略有浮动。",
-      disclaimer: "本站 (aicreditcalc.com) 为独立第三方免费测算工具，与快手及 Kling AI 官方无任何隶属、合作或赞助关系，仅用于创作者项目预算参考。",
-      gensFmt: (t, u, w) => `预计共生成 ${t} 次（${u} 条可用成片 + ${w} 次抽卡损耗）`,
-      usableFmt: (c, p) => `有效成片：${c} 积分 (${p}%)`,
-      wasteFmt: (c, p) => `抽卡损耗：${c} 积分 (${p}%)`,
+      compareTitle: "四大 AI 平台横向省钱对比（以 60 秒短片 / 2.5 倍抽卡为例）",
+      fq1: "为什么要把 2.5 倍抽卡废片率算进预算？",
+      fa1: "无论是可灵、Runway 还是海螺，AI 生成通常需要试错 2～3 次才能挑出 1 条可用镜头，提前算进损耗可避免做到一半断粮。",
+      fq2: "可灵、Runway、海螺的月度积分会过期清零吗？",
+      fa2: "会。月费套餐积分通常满 30～31 天清零不结转。买低一档月费再按需叠加加油包，一般每个项目能省 $10～$20。",
+      fq3: "Midjourney 的快速时长（Fast GPU）怎么换算？",
+      fa3: "标准四宫格生图大约消耗 1 分钟 Fast 时长（1 小时约 60 组）；如果生图量大，建议选 $30 标准版白嫖无限 Relax 慢速模式。",
+      disclaimer: "本站 (aicreditcalc.com) 为独立第三方免费测算工具，与快手可灵、Runway、Midjourney 及 MiniMax 海螺官方无任何隶属或赞助关系。",
+      gensFmt: (t, u, w) => `预计共生成 ${t} 次（${u} 个可用成品 + ${w} 次抽卡损耗）`,
+      usableFmt: (c, p) => `有效成品：${c} (${p}%)`,
+      wasteFmt: (c, p) => `抽卡损耗：${c} (${p}%)`,
       recTitle: (n) => `省钱推荐：${n}`,
-      recDesc: (c, usd, buf) => `总计提供 ${c} 积分，总花费 $${usd}（剩余 ${buf} 积分备用缓冲）。`,
-      warnFmt: (u) => `31 天清零预警：该月度套餐约有 ${u} 积分用不完，若不追加其他项目将在 31 天后过期作废。`
+      recDesc: (c, usd, buf) => `总计覆盖 ${c} 额度，花费 $${usd}（剩余 ${buf} 备用缓冲）。`,
+      recUnlim: (usd) => `用量较大，直接开无限排队版最划算（每月固定 $${usd}）。`,
+      warnFmt: (u) => `月度清零预警：该月费套餐约有 ${u} 额度用不完，若不追加项目将在周期结束时过期作废。`
     },
     ja: {
-      title: "KlingCost — AI動画クレジット計算機",
-      subtitle: "生成クレジット、リロール損失、1カットあたりの実質USDコストを算出",
+      title: "AIクレジット・制作コスト計算機 (4-in-1)",
+      subtitle: "Kling AI・Runway・Midjourney・Hailuo の消費クレジットと実質USD単価を比較",
       quick: "クイック見積もり",
       project: "プロジェクト予算プランナー",
       config: "生成設定",
       presetLbl: "プロジェクトテンプレート",
-      pFilm: "60秒 AIショート動画 (18カット)",
-      pAd: "15秒 CM動画 (6カット)",
-      pSocial: "SNS週次投稿 (25クリップ)",
-      modelLbl: "生成モード（基本5秒単価）",
+      modelLbl: "生成モード（基本消費）",
       durLbl: "動画の長さ",
       addonLbl: "追加オプション",
       frames: "開始/終了フレーム (+10 cr)",
-      audio: "リップシンク/効果音 (+5 cr)",
-      shotsLbl: "必要な採用カット数",
+      audio: "リップシンク/音声 (+5 cr)",
+      shotsLbl: "必要な採用カット / 画像数",
       rerollLbl: "リロール倍率（ガチャ試行回数）",
-      customLbl: "カスタム基本クレジット（任意）",
+      customLbl: "カスタム基本消費（任意）",
       summary: "予算と最適プラン分析",
       crUnit: "クレジット",
+      minUnit: "Fast GPU分",
       estUsd: "推定コスト (USD)",
-      costClip: "採用1カットの実質単価",
+      costClip: "採用1単位の実質単価",
       copyBtn: "見積もり結果をコピー",
       copied: "コピーしました！",
       refTitle: "参考プラン料金表 (USD)",
-      thTier: "プラン / パック", thCr: "クレジット", thPrice: "目安 (USD)", thValid: "有効期限",
+      thTier: "プラン / パック", thCr: "付与枠", thPrice: "目安 (USD)", thValid: "有効期限",
       faqTitle: "コスト削減 FAQ",
+      compareTitle: "主要4大AIツール コスト比較一覧",
       fq1: "なぜリロール倍率（2.5倍）を含めるのですか？",
-      fa1: "AI動画は意図通りに出ないことが多いため、1カット採用につき2〜3回の生成を見込むのが現実的です。",
-      fq2: "31日後のクレジット失効を防ぐには？",
-      fa2: "月額クレジットは31日で失効します。下位プランと無期限の追加パック（Top-Up）を組み合わせるのがお得です。",
-      fq3: "価格はすべて米ドルですか？",
-      fa3: "はい、グローバル版の料金体系に合わせてUSD表記となっています。",
-      disclaimer: "aicreditcalc.com は独立したコミュニティツールであり、Kuaishou または Kling AI とは一切関係ありません。",
+      fa1: "AI動画や画像は1回で採用できるとは限らず、2〜3回の試行を見込むのが現実的です。",
+      fq2: "月額クレジットは翌月に繰り越せますか？",
+      fa2: "Kling・Runway・Hailuo の月額枠は30〜31日で失効します。下位プラン＋追加パックの組み合わせがお得です。",
+      fq3: "MidjourneyのFast時間はどう計算しますか？",
+      fa3: "通常の4枚グリッド生成で約1分消費します。大量生成する場合は$30プランのRelax無制限が有利です。",
+      disclaimer: "aicreditcalc.com は独立した無料ツールであり、Kling AI・Runway・Midjourney・Hailuo AI 各社とは無関係です。",
       gensFmt: (t, u, w) => `合計 ${t} 回生成（採用 ${u} + リロール ${w}）`,
-      usableFmt: (c, p) => `採用分: ${c} cr (${p}%)`,
-      wasteFmt: (c, p) => `リロール損失: ${c} cr (${p}%)`,
+      usableFmt: (c, p) => `採用分: ${c} (${p}%)`,
+      wasteFmt: (c, p) => `リロール損失: ${c} (${p}%)`,
       recTitle: (n) => `おすすめ構成: ${n}`,
-      recDesc: (c, usd, buf) => `合計 ${c} クレジット / $${usd}（残り ${buf} クレジットの余裕あり）`,
-      warnFmt: (u) => `31日失効アラート: 月額枠の約 ${u} クレジットが余り、31日後に失効する見込みです。`
+      recDesc: (c, usd, buf) => `合計 ${c} 枠 / $${usd}（残り ${buf} の余裕あり）`,
+      recUnlim: (usd) => `生成量が多いため無制限プランが最適です（月額 $${usd}）。`,
+      warnFmt: (u) => `失効アラート: 月額枠の約 ${u} が余り、請求サイクル終了時に失効する見込みです。`
     },
     es: {
-      title: "KlingCost — Calculadora de Créditos de Video IA",
-      subtitle: "Calcula créditos, intentos fallidos y costo real en USD por clip útil",
+      title: "Calculadora de Créditos IA (4 en 1)",
+      subtitle: "Compara Kling AI, Runway, Midjourney y Hailuo: créditos, reintentos y costo real en USD",
       quick: "Estimación Rápida",
       project: "Planificador de Proyecto",
       config: "Configuración de Generación",
       presetLbl: "Plantilla de Proyecto",
-      pFilm: "Corto IA 60s (18 tomas)",
-      pAd: "Anuncio 15s (6 tomas clave)",
-      pSocial: "Shorts Semanales (25 clips)",
-      modelLbl: "Modo de Generación (Base 5s)",
+      modelLbl: "Modo de Generación (Tarifa Base)",
       durLbl: "Duración del Clip",
       addonLbl: "Controles Opcionales",
       frames: "Fotograma Inicial/Final (+10 cr)",
-      audio: "Sincronización Labial / Audio (+5 cr)",
-      shotsLbl: "Clips Útiles Objetivo",
+      audio: "Audio / Lip-Sync (+5 cr)",
+      shotsLbl: "Clips o Imágenes Útiles",
       rerollLbl: "Multiplicador de Reintentos",
-      customLbl: "Créditos Base Personalizados (Opcional)",
+      customLbl: "Tarifa Base Personalizada (Opcional)",
       summary: "Resumen de Presupuesto y Plan",
       crUnit: "créditos",
+      minUnit: "mins Fast GPU",
       estUsd: "Gasto Estimado (USD)",
-      costClip: "Costo Real / Clip Útil",
-      copyBtn: "Copiar Resumen de Presupuesto",
+      costClip: "Costo Real / Unidad Útil",
+      copyBtn: "Copiar Resumen",
       copied: "¡Copiado al portapapeles!",
       refTitle: "Tarifas de Referencia (USD)",
-      thTier: "Plan / Paquete", thCr: "Créditos", thPrice: "USD Aprox.", thValid: "Validez",
+      thTier: "Plan / Paquete", thCr: "Límite", thPrice: "USD Aprox.", thValid: "Validez",
       faqTitle: "Preguntas Frecuentes de Ahorro",
-      fq1: "¿Por qué usar un multiplicador de 2.5x?",
-      fa1: "El movimiento en video IA varía; presupuestar 2 o 3 intentos por toma útil evita quedarse sin saldo.",
-      fq2: "¿Cómo evitar perder créditos sin usar?",
-      fa2: "Los créditos mensuales vencen en 31 días. Combina un plan base menor con paquetes Top-Up sin vencimiento.",
-      fq3: "¿Todos los precios están en dólares (USD)?",
-      fa3: "Sí, las suscripciones web internacionales se facturan en USD.",
-      disclaimer: "Herramienta independiente alojada en aicreditcalc.com. No afiliada ni patrocinada por Kuaishou o Kling AI.",
+      compareTitle: "Comparativa Rápida de las 4 Plataformas IA",
+      fq1: "¿Por qué calcular un multiplicador de 2.5x?",
+      fa1: "En video IA suele tomar 2 a 3 intentos lograr una toma usable; presupuestarlo evita quedarte sin saldo.",
+      fq2: "¿Los créditos mensuales vencen?",
+      fa2: "Sí, vencen cada 30–31 días. Combina un plan base menor con paquetes Top-Up para ahorrar.",
+      fq3: "¿Cómo se calculan los minutos Fast GPU en Midjourney?",
+      fa3: "Cada cuadrícula estándar de 4 imágenes consume ~1 minuto Fast GPU (~60 cuadrículas por hora).",
+      disclaimer: "Herramienta independiente en aicreditcalc.com. Sin afiliación con Kling AI, Runway, Midjourney o Hailuo AI.",
       gensFmt: (t, u, w) => `${t} generaciones totales (${u} útiles + ${w} reintentos)`,
-      usableFmt: (c, p) => `Útiles: ${c} cr (${p}%)`,
-      wasteFmt: (c, p) => `Reintentos: ${c} cr (${p}%)`,
+      usableFmt: (c, p) => `Útiles: ${c} (${p}%)`,
+      wasteFmt: (c, p) => `Reintentos: ${c} (${p}%)`,
       recTitle: (n) => `Recomendado: ${n}`,
-      recDesc: (c, usd, buf) => `Cubre ${c} créditos por $${usd} en total (${buf} créditos de margen).`,
-      warnFmt: (u) => `Alerta de 31 días: ~${u} créditos mensuales quedarían sin usar y vencerían tras 31 días.`
+      recDesc: (c, usd, buf) => `Cubre ${c} en total por $${usd} (${buf} de margen).`,
+      recUnlim: (usd) => `Por alto volumen, conviene el plan Ilimitado ($${usd}/mes).`,
+      warnFmt: (u) => `Alerta mensual: ~${u} unidades quedarían sin usar y vencerían al fin del ciclo.`
     }
   };
+
+  function setTool(toolId) {
+    if (!tools[toolId]) return;
+    currentTool = toolId;
+    document.querySelectorAll('.tool-btn').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-tool') === toolId);
+    });
+    if (history.replaceState) {
+      history.replaceState(null, '', '#' + toolId);
+    }
+    const td = tools[toolId];
+
+    // Populate models
+    const mSel = document.getElementById('modelSelect');
+    mSel.innerHTML = '';
+    td.models.forEach((m, idx) => {
+      const opt = document.createElement('option');
+      opt.value = idx;
+      opt.textContent = m.label;
+      if (m.def) opt.selected = true;
+      mSel.appendChild(opt);
+    });
+
+    // Populate durations
+    const dSel = document.getElementById('durationSelect');
+    dSel.innerHTML = '';
+    td.durations.forEach(d => {
+      const opt = document.createElement('option');
+      opt.value = d.val;
+      opt.textContent = d.label;
+      dSel.appendChild(opt);
+    });
+
+    // Reset custom override & checkboxes
+    document.getElementById('customRate').value = '';
+    document.getElementById('chkFrames').checked = false;
+    document.getElementById('chkAudio').checked = false;
+
+    renderPresets();
+    renderTierTable();
+    syncBaseRate();
+  }
+
+  function renderPresets() {
+    const td = tools[currentTool];
+    const box = document.getElementById('presetsContainer');
+    box.innerHTML = '';
+    td.presets.forEach(p => {
+      const btn = document.createElement('button');
+      btn.className = 'preset-chip';
+      btn.textContent = p.label[currentLang] || p.label.en;
+      btn.onclick = () => {
+        document.getElementById('shotsRange').value = p.shots;
+        document.getElementById('rerollRange').value = p.reroll;
+        const mIdx = td.models.findIndex(m => m.val === p.model);
+        if (mIdx >= 0) document.getElementById('modelSelect').value = mIdx;
+        document.getElementById('customRate').value = '';
+        syncBaseRate();
+      };
+      box.appendChild(btn);
+    });
+  }
+
+  function renderTierTable() {
+    const td = tools[currentTool];
+    const tbody = document.getElementById('tierTableBody');
+    tbody.innerHTML = td.tiersTable.map(row =>
+      `<tr><td>${row[0]}</td><td>${row[1]}</td><td>${row[2]}</td><td>${row[3]}</td></tr>`
+    ).join('');
+  }
 
   function setLang(lang) {
     currentLang = lang;
@@ -554,9 +835,6 @@
     document.getElementById('tab-project').textContent = t.project;
     document.getElementById('t-config').textContent = t.config;
     document.getElementById('t-preset-lbl').textContent = t.presetLbl;
-    document.getElementById('p-film').textContent = t.pFilm;
-    document.getElementById('p-ad').textContent = t.pAd;
-    document.getElementById('p-social').textContent = t.pSocial;
     document.getElementById('t-model-lbl').textContent = t.modelLbl;
     document.getElementById('t-dur-lbl').textContent = t.durLbl;
     document.getElementById('t-addon-lbl').textContent = t.addonLbl;
@@ -566,7 +844,6 @@
     document.getElementById('t-reroll-lbl').textContent = t.rerollLbl;
     document.getElementById('t-custom-lbl').textContent = t.customLbl;
     document.getElementById('t-summary').textContent = t.summary;
-    document.getElementById('t-cr-unit').textContent = t.crUnit;
     document.getElementById('t-est-usd').textContent = t.estUsd;
     document.getElementById('t-cost-clip').textContent = t.costClip;
     document.getElementById('copyBtn').textContent = t.copyBtn;
@@ -576,6 +853,7 @@
     document.getElementById('th-price').textContent = t.thPrice;
     document.getElementById('th-valid').textContent = t.thValid;
     document.getElementById('t-faq-title').textContent = t.faqTitle;
+    document.getElementById('t-compare-title').textContent = t.compareTitle;
     document.getElementById('fq1').textContent = t.fq1;
     document.getElementById('fa1').textContent = t.fa1;
     document.getElementById('fq2').textContent = t.fq2;
@@ -583,6 +861,7 @@
     document.getElementById('fq3').textContent = t.fq3;
     document.getElementById('fa3').textContent = t.fa3;
     document.getElementById('t-disclaimer').textContent = t.disclaimer;
+    renderPresets();
     calc();
   }
 
@@ -592,90 +871,88 @@
     document.getElementById('project-presets').style.display = mode === 'project' ? 'block' : 'none';
   }
 
-  function applyPreset(shots, reroll, modelVal) {
-    document.getElementById('shotsRange').value = shots;
-    document.getElementById('rerollRange').value = reroll;
-    document.getElementById('modelSelect').value = String(modelVal);
-    document.getElementById('customRate').value = '';
-    syncBaseRate();
+  function syncBaseRate() {
+    const td = tools[currentTool];
+    const mIdx = parseInt(document.getElementById('modelSelect').value, 10) || 0;
+    const isImg = td.models[mIdx] ? td.models[mIdx].isImg : false;
+    document.getElementById('duration-field').style.display = (td.hasDuration && !isImg) ? 'block' : 'none';
+    document.getElementById('addons-field').style.display = (td.hasAddons && !isImg) ? 'block' : 'none';
+    calc();
   }
 
-  function syncBaseRate() {
-    const isImg = document.getElementById('modelSelect').value === '2';
-    document.getElementById('duration-field').style.display = isImg ? 'none' : 'block';
-    document.getElementById('addons-field').style.display = isImg ? 'none' : 'block';
-    calc();
+  function fmtNum(n) {
+    return currentTool === 'midjourney' ? (Math.round(n * 10) / 10).toLocaleString() : Math.round(n).toLocaleString();
   }
 
   function calc() {
     const t = i18n[currentLang] || i18n.en;
-    const isImg = document.getElementById('modelSelect').value === '2';
-    const custom = parseFloat(document.getElementById('customRate').value);
-    const baseRate = (!isNaN(custom) && custom > 0) ? custom : parseFloat(document.getElementById('modelSelect').value);
-    const durMult = isImg ? 1 : parseFloat(document.getElementById('durationSelect').value);
-    const frameAdd = (!isImg && document.getElementById('chkFrames').checked) ? 10 : 0;
-    const audioAdd = (!isImg && document.getElementById('chkAudio').checked) ? 5 : 0;
+    const td = tools[currentTool];
+    const mIdx = parseInt(document.getElementById('modelSelect').value, 10) || 0;
+    const modelObj = td.models[mIdx] || td.models[0];
+    const isImg = modelObj.isImg;
 
-    const perGenCredits = (baseRate * durMult) + frameAdd + audioAdd;
+    const custom = parseFloat(document.getElementById('customRate').value);
+    const baseRate = (!isNaN(custom) && custom > 0) ? custom : modelObj.val;
+    const durMult = (td.hasDuration && !isImg) ? parseFloat(document.getElementById('durationSelect').value) : 1;
+    const frameAdd = (td.hasAddons && !isImg && document.getElementById('chkFrames').checked) ? td.addon1Cost : 0;
+    const audioAdd = (td.hasAddons && !isImg && document.getElementById('chkAudio').checked) ? td.addon2Cost : 0;
+
+    const perGenUnits = (baseRate * durMult) + frameAdd + audioAdd;
     const usableShots = parseInt(document.getElementById('shotsRange').value, 10);
     const reroll = parseFloat(document.getElementById('rerollRange').value);
 
     document.getElementById('shotsVal').textContent = usableShots;
     document.getElementById('rerollVal').textContent = reroll.toFixed(1) + 'x';
+    document.getElementById('t-cr-unit').textContent = t[td.unitKey];
 
     const totalGens = Math.ceil(usableShots * reroll);
     const wasteGens = Math.max(0, totalGens - usableShots);
-    const usableCredits = Math.round(usableShots * perGenCredits);
-    const totalCredits = Math.round(totalGens * perGenCredits);
-    const wasteCredits = totalCredits - usableCredits;
+    const usableUnits = usableShots * perGenUnits;
+    const totalUnits = totalGens * perGenUnits;
+    const wasteUnits = Math.max(0, totalUnits - usableUnits);
 
-    document.getElementById('totalCredits').textContent = totalCredits.toLocaleString();
+    document.getElementById('totalCredits').textContent = fmtNum(totalUnits);
     document.getElementById('totalGensText').textContent = t.gensFmt(totalGens, usableShots, wasteGens);
 
-    const usablePct = totalCredits > 0 ? Math.round((usableCredits / totalCredits) * 100) : 100;
+    const usablePct = totalUnits > 0 ? Math.round((usableUnits / totalUnits) * 100) : 100;
     const wastePct = 100 - usablePct;
     document.getElementById('barUsable').style.width = usablePct + '%';
     document.getElementById('barWaste').style.width = wastePct + '%';
-    document.getElementById('legUsable').textContent = t.usableFmt(usableCredits.toLocaleString(), usablePct);
-    document.getElementById('legWaste').textContent = t.wasteFmt(wasteCredits.toLocaleString(), wastePct);
+    document.getElementById('legUsable').textContent = t.usableFmt(fmtNum(usableUnits), usablePct);
+    document.getElementById('legWaste').textContent = t.wasteFmt(fmtNum(wasteUnits), wastePct);
 
-    const options = [
-      { name: "Standard Monthly ($8.80)", credits: 660, cost: 8.80, monthlyCredits: 660 },
-      { name: "Standard ($8.80) + 1 Top-Up Pack ($10)", credits: 1320, cost: 18.80, monthlyCredits: 660 },
-      { name: "Standard ($8.80) + 2 Top-Up Packs ($20)", credits: 1980, cost: 28.80, monthlyCredits: 660 },
-      { name: "Pro Monthly ($32.56)", credits: 3000, cost: 32.56, monthlyCredits: 3000 },
-      { name: "Pro ($32.56) + 1 Top-Up Pack ($10)", credits: 3660, cost: 42.56, monthlyCredits: 3000 },
-      { name: "Pro ($32.56) + 3,300 Top-Up ($45)", credits: 6300, cost: 77.56, monthlyCredits: 3000 },
-      { name: "Premier Monthly ($80.96)", credits: 8000, cost: 80.96, monthlyCredits: 8000 }
-    ];
-
-    let best = options.find(o => o.credits >= totalCredits);
+    let best = td.plans.find(p => p.cap >= totalUnits);
     if (!best) {
-      const packsNeeded = Math.ceil((totalCredits - 8000) / 3300);
+      const topPlan = td.plans[td.plans.length - 1];
+      const packsNeeded = Math.ceil((totalUnits - topPlan.cap) / td.overflowPack.size);
       best = {
-        name: `Premier ($80.96) + ${packsNeeded}x 3,300 Top-Up`,
-        credits: 8000 + packsNeeded * 3300,
-        cost: 80.96 + packsNeeded * 45,
-        monthlyCredits: 8000
+        name: `${topPlan.name} + ${packsNeeded}x ${td.overflowPack.label}`,
+        cap: topPlan.cap + packsNeeded * td.overflowPack.size,
+        cost: topPlan.cost + packsNeeded * td.overflowPack.cost,
+        monthlyCap: topPlan.monthlyCap
       };
     }
 
-    const effectiveUsd = (totalCredits / 660) * 8.80;
+    const effectiveUsd = totalUnits * td.baseUsdPerUnit;
     document.getElementById('estUsd').textContent = '$' + effectiveUsd.toFixed(2);
     document.getElementById('costPerClip').textContent = '$' + (effectiveUsd / usableShots).toFixed(2);
 
     document.getElementById('recPlanTitle').textContent = t.recTitle(best.name);
-    document.getElementById('recPlanDesc').textContent = t.recDesc(
-      best.credits.toLocaleString(),
-      best.cost.toFixed(2),
-      (best.credits - totalCredits).toLocaleString()
-    );
+    if (best.cap >= 99999) {
+      document.getElementById('recPlanDesc').textContent = t.recUnlim(best.cost.toFixed(2));
+    } else {
+      document.getElementById('recPlanDesc').textContent = t.recDesc(
+        fmtNum(best.cap),
+        best.cost.toFixed(2),
+        fmtNum(Math.max(0, best.cap - totalUnits))
+      );
+    }
 
     const warnEl = document.getElementById('expiryWarn');
-    const unusedMonthly = Math.max(0, best.monthlyCredits - totalCredits);
-    if (unusedMonthly > best.monthlyCredits * 0.25) {
+    const unusedMonthly = Math.max(0, best.monthlyCap - totalUnits);
+    if (best.cap < 99999 && unusedMonthly > best.monthlyCap * 0.25) {
       warnEl.style.display = 'block';
-      warnEl.textContent = t.warnFmt(unusedMonthly.toLocaleString());
+      warnEl.textContent = t.warnFmt(fmtNum(unusedMonthly));
     } else {
       warnEl.style.display = 'none';
     }
@@ -683,11 +960,12 @@
 
   function copySummary() {
     const t = i18n[currentLang] || i18n.en;
+    const td = tools[currentTool];
     const text = [
-      `KlingCost Budget (https://aicreditcalc.com/)`,
-      `Total Credits: ${document.getElementById('totalCredits').textContent}`,
+      `${td.name} Budget (https://aicreditcalc.com/#${currentTool})`,
+      `Total: ${document.getElementById('totalCredits').textContent} ${t[td.unitKey]}`,
       document.getElementById('totalGensText').textContent,
-      `Est. Spend: ${document.getElementById('estUsd').textContent} (${document.getElementById('costPerClip').textContent} / usable clip)`,
+      `Est. Spend: ${document.getElementById('estUsd').textContent} (${document.getElementById('costPerClip').textContent} / usable unit)`,
       document.getElementById('recPlanTitle').textContent
     ].join('\n');
     navigator.clipboard.writeText(text).then(() => {
@@ -703,10 +981,10 @@
     const body = document.getElementById('modalBody');
     if (type === 'privacy') {
       title.textContent = 'Privacy Policy — aicreditcalc.com';
-      body.innerHTML = '<p>aicreditcalc.com runs entirely in your browser. We do not collect, store, or transmit your project inputs or personal calculations to any backend server.</p><p>Third-party advertising partners (such as Google AdSense, Monetag, or Adsterra) may use standard cookies or local storage to serve relevant ads and measure ad performance.</p>';
+      body.innerHTML = '<p>aicreditcalc.com runs entirely in your browser. We do not collect, store, or transmit your project inputs or personal calculations to any backend server.</p><p>Third-party advertising partners (such as Monetag or Google AdSense) may use standard cookies or local storage to serve relevant ads and measure ad performance.</p>';
     } else {
       title.textContent = 'Terms of Use & Disclaimer';
-      body.innerHTML = '<p>aicreditcalc.com is an independent community estimation tool. Credit rates and USD subscription prices are provided for informational budgeting purposes and may change based on official platform updates or regional promotions.</p><p>We are not affiliated with Kuaishou Technology or Kling AI.</p>';
+      body.innerHTML = '<p>aicreditcalc.com is an independent community estimation tool. Credit rates, Fast GPU times, and USD prices for Kling AI, Runway, Midjourney, and Hailuo AI are provided for budgeting reference and may change with official platform updates.</p>';
     }
     bg.style.display = 'flex';
   }
@@ -715,7 +993,8 @@
     if (e.target.id === 'modalBg') document.getElementById('modalBg').style.display = 'none';
   }
 
-  calc();
+  const initHash = window.location.hash.replace('#', '').toLowerCase();
+  setTool(tools[initHash] ? initHash : 'kling');
 </script>
 </body>
 </html>
